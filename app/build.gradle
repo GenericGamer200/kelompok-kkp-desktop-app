@@ -1,0 +1,70 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.beryx.jlink' version '3.1.1'
+}
+
+group = 'com.kkp'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. Frontend: FlatLaf & Ikonli 
+    implementation 'com.formdev:flatlaf:3.5.4'
+    implementation 'com.formdev:flatlaf-extras:3.5.4'
+    implementation 'org.kordamp.ikonli:ikonli-swing:12.3.1'
+    implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.3.1'
+
+    // 2. Database: SQLite JDBC
+    implementation 'org.xerial:sqlite-jdbc:3.47.1.0'
+
+    // 3. Laporan PDF: OpenPDF
+    implementation 'com.github.librepdf:openpdf:2.0.3'
+
+    // 4. JSON Helper untuk Midtrans Sandbox API HTTP request pakai java.net.http.HttpClient bawaan Java 21
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    // 5. Testing JUnit 5
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+application {
+    mainClass = 'com.kkp.app.MainApp'
+    // otomatis memakai Garbage Collector default Java 21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Konfigurasi Badass JLink + WiX Toolset untuk installer .msi / .exe
+jlink {
+    options = ['--strip-debug', '--compress', 'zip-6', '--no-header-files', '--no-man-pages']
+    launcher {
+        name = 'Aplikasi LPK'
+    }
+    jpackage {
+        installerType = 'exe' // exe aja gess
+        appVersion = '1.0.0'
+        vendor = 'Kelompok KKP'
+        installerOptions = [
+            '--win-dir-chooser',
+            '--win-menu',
+            '--win-shortcut'
+        ]
+    }
+}
