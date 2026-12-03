@@ -2,6 +2,7 @@ package com.kkp.app;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.github.sarxos.webcam.Webcam;
 import com.google.gson.Gson;
 import com.lowagie.text.Document;
 import java.awt.BorderLayout;
@@ -11,6 +12,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import net.sourceforge.tess4j.Tesseract;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.swing.FontIcon;
 
@@ -28,10 +30,11 @@ public class tesDepedencis {
         });
         cek("5. OpenPDF", () -> new Document());
         cek("6. Gson", () -> new Gson().toJson("ok"));
+        cek("7. Tess4J (OCR Scan Dokumen/KTP)", () -> new Tesseract());
+        cek("8. Webcam Capture (Scan Kamera)", () -> Class.forName(Webcam.class.getName()));
 
         System.out.println("================================");
 
-        // Tampilkan window uji coba FlatLaf + Ikonli
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Cek Dependencies - Sistem Informasi LPK");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -39,7 +42,7 @@ public class tesDepedencis {
             frame.setLocationRelativeTo(null);
 
             FontIcon icon = FontIcon.of(FontAwesomeSolid.CHECK_CIRCLE, 28, new Color(22, 163, 74));
-            JLabel label = new JLabel("Semua library UI & backend berhasil dimuat!", icon, SwingConstants.CENTER);
+            JLabel label = new JLabel("Semua library berhasil dimuat!", icon, SwingConstants.CENTER);
             label.setIconTextGap(10);
 
             frame.add(label, BorderLayout.CENTER);

@@ -33,7 +33,11 @@ dependencies {
     // 4. JSON Helper untuk Midtrans Sandbox API HTTP request pakai java.net.http.HttpClient bawaan Java 21
     implementation 'com.google.code.gson:gson:2.11.0'
 
-    // 5. Testing JUnit 5
+    // 5. scan dokumen dan webcam
+    implementation 'net.sourceforge.tess4j:tess4j:5.13.0'
+    implementation 'com.github.sarxos:webcam-capture:0.3.12'
+
+    // 6. Testing JUnit 5
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
 }
