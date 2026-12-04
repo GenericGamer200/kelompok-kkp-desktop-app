@@ -31,7 +31,6 @@ public class tesDepedencis {
         cek("5. OpenPDF", () -> new Document());
         cek("6. Gson", () -> new Gson().toJson("ok"));
         cek("7. Tess4J (OCR Scan Dokumen/KTP)", () -> new Tesseract());
-        cek("8. Webcam Capture (Scan Kamera)", () -> Class.forName(Webcam.class.getName()));
 
         System.out.println("================================");
 

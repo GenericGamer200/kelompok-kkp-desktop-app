@@ -42,6 +42,7 @@ public class login extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
+        main.setPreferredSize(new java.awt.Dimension(360, 340));
         main.setLayout(new java.awt.GridLayout(0, 1, 0, 12));
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -59,17 +60,23 @@ public class login extends javax.swing.JFrame {
         main.add(password);
 
         sub.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        sub.setLayout(new java.awt.GridLayout(1, 0, 20, 0));
+        sub.setLayout(new java.awt.GridLayout(1, 0, 18, 0));
 
+        forget.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         forget.setText("lupa password");
+        forget.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         sub.add(forget);
 
+        register.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         register.setText("daftar akun");
+        register.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         sub.add(register);
 
         main.add(sub);
 
-        getContentPane().add(main, new java.awt.GridBagConstraints());
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(24, 24, 24, 24);
+        getContentPane().add(main, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
