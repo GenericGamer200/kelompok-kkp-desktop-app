@@ -23,6 +23,7 @@ dependencies {
     implementation 'com.formdev:flatlaf-extras:3.5.4'
     implementation 'org.kordamp.ikonli:ikonli-swing:12.3.1'
     implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.3.1'
+    implementation 'com.toedter:jcalendar:1.4'
 
     // 2. Database: SQLite JDBC
     implementation 'org.xerial:sqlite-jdbc:3.47.1.0'
