@@ -7,7 +7,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import Pendaftaran.form;
 
-public class MainApp {
+public class pendaftatan {
     public static void main(String[] args) {
         UIManager.put("TabbedPane.background", Color.WHITE);
         UIManager.put("TabbedPane.selectedBackground", Color.WHITE);

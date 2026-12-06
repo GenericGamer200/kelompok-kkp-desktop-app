@@ -38,9 +38,11 @@ public class dataDiriSiswa extends javax.swing.JPanel {
         centerKanan = new javax.swing.JPanel();
         nps = new javax.swing.JLabel();
         jenjang = new javax.swing.JLabel();
-        footerKanan = new javax.swing.JPanel();
         email = new javax.swing.JLabel();
         hp = new javax.swing.JLabel();
+        footerKanan = new javax.swing.JPanel();
+        edit = new javax.swing.JButton();
+        cetak = new javax.swing.JButton();
 
         setLayout(new java.awt.GridBagLayout());
 
@@ -102,15 +104,22 @@ public class dataDiriSiswa extends javax.swing.JPanel {
         jenjang.setText("jenjang");
         centerKanan.add(jenjang);
 
-        kanan.add(centerKanan, java.awt.BorderLayout.CENTER);
-
-        footerKanan.setLayout(new java.awt.GridLayout(0, 2, 24, 12));
-
         email.setText("email");
-        footerKanan.add(email);
+        centerKanan.add(email);
 
         hp.setText("hp");
-        footerKanan.add(hp);
+        centerKanan.add(hp);
+
+        kanan.add(centerKanan, java.awt.BorderLayout.CENTER);
+
+        footerKanan.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 5));
+
+        edit.setText("Edit Data");
+        edit.addActionListener(this::editActionPerformed);
+        footerKanan.add(edit);
+
+        cetak.setText("Cetak KTA");
+        footerKanan.add(cetak);
 
         kanan.add(footerKanan, java.awt.BorderLayout.PAGE_END);
 
@@ -123,10 +132,16 @@ public class dataDiriSiswa extends javax.swing.JPanel {
         add(kanan, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void editActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_editActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel angkatan;
     private javax.swing.JPanel centerKanan;
+    private javax.swing.JButton cetak;
+    private javax.swing.JButton edit;
     private javax.swing.JLabel email;
     private javax.swing.JPanel footerKanan;
     private javax.swing.JLabel foto;

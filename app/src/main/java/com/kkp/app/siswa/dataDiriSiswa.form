@@ -135,6 +135,16 @@
                 <Property name="text" type="java.lang.String" value="jenjang"/>
               </Properties>
             </Component>
+            <Component class="javax.swing.JLabel" name="email">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="email"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="hp">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="hp"/>
+              </Properties>
+            </Component>
           </SubComponents>
         </Container>
         <Container class="javax.swing.JPanel" name="footerKanan">
@@ -144,21 +154,21 @@
             </Constraint>
           </Constraints>
 
-          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
-            <Property name="columns" type="int" value="2"/>
-            <Property name="horizontalGap" type="int" value="24"/>
-            <Property name="rows" type="int" value="0"/>
-            <Property name="verticalGap" type="int" value="12"/>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+            <Property name="horizontalGap" type="int" value="10"/>
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="email">
+            <Component class="javax.swing.JButton" name="edit">
               <Properties>
-                <Property name="text" type="java.lang.String" value="email"/>
+                <Property name="text" type="java.lang.String" value="Edit Data"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="editActionPerformed"/>
+              </Events>
             </Component>
-            <Component class="javax.swing.JLabel" name="hp">
+            <Component class="javax.swing.JButton" name="cetak">
               <Properties>
-                <Property name="text" type="java.lang.String" value="hp"/>
+                <Property name="text" type="java.lang.String" value="Cetak KTA"/>
               </Properties>
             </Component>
           </SubComponents>

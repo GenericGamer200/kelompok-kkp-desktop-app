@@ -2,7 +2,6 @@ package com.kkp.app;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.github.sarxos.webcam.Webcam;
 import com.google.gson.Gson;
 import com.lowagie.text.Document;
 import java.awt.BorderLayout;
