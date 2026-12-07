@@ -14,6 +14,7 @@ import javax.swing.SwingUtilities;
 import net.sourceforge.tess4j.Tesseract;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.swing.FontIcon;
+import org.knowm.xchart.CategoryChartBuilder;
 
 public class tesDepedencis {
 
@@ -30,6 +31,7 @@ public class tesDepedencis {
         cek("5. OpenPDF", () -> new Document());
         cek("6. Gson", () -> new Gson().toJson("ok"));
         cek("7. Tess4J (OCR Scan Dokumen/KTP)", () -> new Tesseract());
+        cek("8. XChart (Grafik Dashboard)", () -> new CategoryChartBuilder().build());
 
         System.out.println("================================");
 

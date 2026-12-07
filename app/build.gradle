@@ -41,6 +41,9 @@ dependencies {
     // 6. Testing JUnit 5
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    // 7. Grafik Dashboard (Bar Chart & Pie Chart)
+    implementation 'org.knowm.xchart:xchart:4.0.4'
 }
 
 application {

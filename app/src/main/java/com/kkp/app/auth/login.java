@@ -36,8 +36,8 @@ public class login extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         password = new javax.swing.JTextField();
         sub = new javax.swing.JPanel();
-        forget = new javax.swing.JLabel();
-        register = new javax.swing.JLabel();
+        register = new javax.swing.JButton();
+        forget = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new java.awt.GridBagLayout());
@@ -62,15 +62,11 @@ public class login extends javax.swing.JFrame {
         sub.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         sub.setLayout(new java.awt.GridLayout(1, 0, 18, 0));
 
-        forget.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        forget.setText("lupa password");
-        forget.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        sub.add(forget);
-
-        register.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        register.setText("daftar akun");
-        register.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        register.setText("Daftar akun baru");
         sub.add(register);
+
+        forget.setText("Lupa password");
+        sub.add(forget);
 
         main.add(sub);
 
@@ -111,14 +107,14 @@ public class login extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel forget;
+    private javax.swing.JButton forget;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JTextField mail;
     private javax.swing.JPanel main;
     private javax.swing.JTextField password;
-    private javax.swing.JLabel register;
+    private javax.swing.JButton register;
     private javax.swing.JPanel sub;
     // End of variables declaration//GEN-END:variables
 }

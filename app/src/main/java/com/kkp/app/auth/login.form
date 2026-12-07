@@ -77,18 +77,14 @@
             <Property name="rows" type="int" value="1"/>
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="forget">
+            <Component class="javax.swing.JButton" name="register">
               <Properties>
-                <Property name="horizontalAlignment" type="int" value="2"/>
-                <Property name="text" type="java.lang.String" value="lupa password"/>
-                <Property name="horizontalTextPosition" type="int" value="2"/>
+                <Property name="text" type="java.lang.String" value="Daftar akun baru"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="register">
+            <Component class="javax.swing.JButton" name="forget">
               <Properties>
-                <Property name="horizontalAlignment" type="int" value="4"/>
-                <Property name="text" type="java.lang.String" value="daftar akun"/>
-                <Property name="horizontalTextPosition" type="int" value="4"/>
+                <Property name="text" type="java.lang.String" value="Lupa password"/>
               </Properties>
             </Component>
           </SubComponents>
