@@ -86,7 +86,7 @@
         </Component>
         <Component class="javax.swing.JLabel" name="lblSubJudul">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Kelola kehadiran siswa pada setiap materi dan pertemuan yang diampu"/>
+            <Property name="text" type="java.lang.String" value="Kelola kehadiran siswa pada setiap materi ajar dan tanggal yang diampu"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="btnCetakRekap">
@@ -108,19 +108,15 @@
                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                   <Component id="lblMateri" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="cmbMateri" pref="330" max="32767" attributes="0"/>
+                  <Component id="cmbMateri" pref="320" max="32767" attributes="0"/>
                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                   <Component id="lblAngkatan" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="cmbAngkatan" min="-2" pref="130" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                  <Component id="lblPertemuan" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Component id="cmbPertemuan" min="-2" pref="130" max="-2" attributes="0"/>
+                  <Component id="cmbAngkatan" min="-2" pref="145" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                   <Component id="lblTanggal" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="txtTanggalPertemuan" min="-2" pref="105" max="-2" attributes="0"/>
+                  <Component id="txtTanggalPresensi" min="-2" pref="115" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                   <Component id="btnMuatPresensi" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
@@ -136,10 +132,8 @@
                       <Component id="cmbMateri" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="lblAngkatan" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="cmbAngkatan" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="lblPertemuan" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="cmbPertemuan" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="lblTanggal" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="txtTanggalPertemuan" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtTanggalPresensi" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnMuatPresensi" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="10" max="32767" attributes="0"/>
@@ -193,43 +187,12 @@
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblPertemuan">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Pertemuan:"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JComboBox" name="cmbPertemuan">
-          <Properties>
-            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="12">
-                <StringItem index="0" value="Pertemuan 1"/>
-                <StringItem index="1" value="Pertemuan 2"/>
-                <StringItem index="2" value="Pertemuan 3"/>
-                <StringItem index="3" value="Pertemuan 4"/>
-                <StringItem index="4" value="Pertemuan 5"/>
-                <StringItem index="5" value="Pertemuan 6"/>
-                <StringItem index="6" value="Pertemuan 7"/>
-                <StringItem index="7" value="Pertemuan 8"/>
-                <StringItem index="8" value="Pertemuan 9"/>
-                <StringItem index="9" value="Pertemuan 10"/>
-                <StringItem index="10" value="Pertemuan 11"/>
-                <StringItem index="11" value="Pertemuan 12"/>
-              </StringArray>
-            </Property>
-          </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbPertemuanActionPerformed"/>
-          </Events>
-          <AuxValues>
-            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-          </AuxValues>
-        </Component>
         <Component class="javax.swing.JLabel" name="lblTanggal">
           <Properties>
             <Property name="text" type="java.lang.String" value="Tanggal:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="txtTanggalPertemuan">
+        <Component class="javax.swing.JTextField" name="txtTanggalPresensi">
         </Component>
         <Component class="javax.swing.JButton" name="btnMuatPresensi">
           <Properties>
@@ -286,7 +249,7 @@
                           <Component id="lblTitleHadir" min="-2" max="-2" attributes="0"/>
                           <Component id="lblValHadir" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace pref="783" max="32767" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -495,7 +458,7 @@
         </Component>
         <Component class="javax.swing.JLabel" name="lblCari">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Cari Siswa:"/>
+            <Property name="text" type="java.lang.String" value="Cari Siswa (Nama / NPS):"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="txtCariSiswa">

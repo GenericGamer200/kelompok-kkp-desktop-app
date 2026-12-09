@@ -15,15 +15,15 @@ public class presensiGuru extends javax.swing.JPanel {
 
     public static class PresensiSiswaItem {
         public final int idSiswa;
-        public final String nis;
+        public final String nps; // Nomor Pokok Siswa
         public final String namaSiswa;
         public final String angkatan;
         public String statusKehadiran; // "Hadir", "Izin", "Sakit", "Alpa"
         public String catatan;
 
-        public PresensiSiswaItem(int idSiswa, String nis, String namaSiswa, String angkatan, String statusKehadiran, String catatan) {
+        public PresensiSiswaItem(int idSiswa, String nps, String namaSiswa, String angkatan, String statusKehadiran, String catatan) {
             this.idSiswa = idSiswa;
-            this.nis = nis;
+            this.nps = nps;
             this.namaSiswa = namaSiswa;
             this.angkatan = angkatan;
             this.statusKehadiran = statusKehadiran;
@@ -37,7 +37,7 @@ public class presensiGuru extends javax.swing.JPanel {
 
     public presensiGuru() {
         initComponents();
-        txtTanggalPertemuan.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
+        txtTanggalPresensi.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
         setupEditorKolomStatus();
         setupListenerTabel();
         muatDataContoh();
@@ -49,7 +49,7 @@ public class presensiGuru extends javax.swing.JPanel {
         kolomStatus.setCellEditor(new DefaultCellEditor(comboStatus));
 
         tblPresensi.getColumnModel().getColumn(0).setPreferredWidth(45);
-        tblPresensi.getColumnModel().getColumn(1).setPreferredWidth(100);
+        tblPresensi.getColumnModel().getColumn(1).setPreferredWidth(115);
         tblPresensi.getColumnModel().getColumn(2).setPreferredWidth(210);
         tblPresensi.getColumnModel().getColumn(3).setPreferredWidth(105);
         tblPresensi.getColumnModel().getColumn(4).setPreferredWidth(130);
@@ -121,7 +121,7 @@ public class presensiGuru extends javax.swing.JPanel {
                     || item.angkatan.equalsIgnoreCase(filterAngkatan);
             boolean cocokCari = kataKunci.isEmpty()
                     || item.namaSiswa.toLowerCase().contains(kataKunci)
-                    || item.nis.toLowerCase().contains(kataKunci);
+                    || item.nps.toLowerCase().contains(kataKunci);
 
             if (cocokAngkatan && cocokCari) {
                 daftarTampil.add(item);
@@ -136,7 +136,7 @@ public class presensiGuru extends javax.swing.JPanel {
         for (PresensiSiswaItem item : daftarTampil) {
             model.addRow(new Object[]{
                 no++,
-                item.nis,
+                item.nps,
                 item.namaSiswa,
                 item.angkatan,
                 item.statusKehadiran,
@@ -185,10 +185,8 @@ public class presensiGuru extends javax.swing.JPanel {
         cmbMateri = new javax.swing.JComboBox<>();
         lblAngkatan = new javax.swing.JLabel();
         cmbAngkatan = new javax.swing.JComboBox<>();
-        lblPertemuan = new javax.swing.JLabel();
-        cmbPertemuan = new javax.swing.JComboBox<>();
         lblTanggal = new javax.swing.JLabel();
-        txtTanggalPertemuan = new javax.swing.JTextField();
+        txtTanggalPresensi = new javax.swing.JTextField();
         btnMuatPresensi = new javax.swing.JButton();
         panelRingkasan = new javax.swing.JPanel();
         panelCardHadir = new javax.swing.JPanel();
@@ -215,7 +213,7 @@ public class presensiGuru extends javax.swing.JPanel {
 
         lblJudul.setText("PRESENSI SISWA PER MATERI AJAR");
 
-        lblSubJudul.setText("Kelola kehadiran siswa pada setiap materi dan pertemuan yang diampu");
+        lblSubJudul.setText("Kelola kehadiran siswa pada setiap materi ajar dan tanggal yang diampu");
 
         btnCetakRekap.setText("Cetak Rekap Presensi (PDF)");
         btnCetakRekap.addActionListener(new java.awt.event.ActionListener() {
@@ -268,15 +266,6 @@ public class presensiGuru extends javax.swing.JPanel {
             }
         });
 
-        lblPertemuan.setText("Pertemuan:");
-
-        cmbPertemuan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pertemuan 1", "Pertemuan 2", "Pertemuan 3", "Pertemuan 4", "Pertemuan 5", "Pertemuan 6", "Pertemuan 7", "Pertemuan 8", "Pertemuan 9", "Pertemuan 10", "Pertemuan 11", "Pertemuan 12" }));
-        cmbPertemuan.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbPertemuanActionPerformed(evt);
-            }
-        });
-
         lblTanggal.setText("Tanggal:");
 
         btnMuatPresensi.setText("Tampilkan");
@@ -294,19 +283,15 @@ public class presensiGuru extends javax.swing.JPanel {
                 .addGap(12, 12, 12)
                 .addComponent(lblMateri)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmbMateri, 0, 220, Short.MAX_VALUE)
+                .addComponent(cmbMateri, 0, 320, Short.MAX_VALUE)
                 .addGap(12, 12, 12)
                 .addComponent(lblAngkatan)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmbAngkatan, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
-                .addComponent(lblPertemuan)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmbPertemuan, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmbAngkatan, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
                 .addComponent(lblTanggal)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtTanggalPertemuan, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtTanggalPresensi, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
                 .addComponent(btnMuatPresensi)
                 .addGap(12, 12, 12))
@@ -320,10 +305,8 @@ public class presensiGuru extends javax.swing.JPanel {
                     .addComponent(cmbMateri, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblAngkatan)
                     .addComponent(cmbAngkatan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPertemuan)
-                    .addComponent(cmbPertemuan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblTanggal)
-                    .addComponent(txtTanggalPertemuan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTanggalPresensi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnMuatPresensi))
                 .addContainerGap(10, Short.MAX_VALUE))
         );
@@ -457,7 +440,7 @@ public class presensiGuru extends javax.swing.JPanel {
 
         lblDaftarSiswa.setText("Daftar Kehadiran Siswa");
 
-        lblCari.setText("Cari Siswa:");
+        lblCari.setText("Cari Siswa (Nama / NPS):");
 
         txtCariSiswa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -477,7 +460,7 @@ public class presensiGuru extends javax.swing.JPanel {
 
             },
             new String [] {
-                "No", "ID / NIS", "Nama Lengkap Siswa", "Angkatan", "Status Kehadiran", "Catatan / Keterangan"
+                "No", "NPS", "Nama Lengkap Siswa", "Angkatan", "Status Kehadiran", "Catatan / Keterangan"
             }
         ) {
             Class[] types = new Class [] {
@@ -583,13 +566,8 @@ public class presensiGuru extends javax.swing.JPanel {
         terapkanFilterDanTampilkan();
     }//GEN-LAST:event_cmbAngkatanActionPerformed
 
-    private void cmbPertemuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPertemuanActionPerformed
-        // TODO: Query data presensi berdasarkan pertemuan terpilih di SQLite
-        terapkanFilterDanTampilkan();
-    }//GEN-LAST:event_cmbPertemuanActionPerformed
-
     private void btnMuatPresensiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMuatPresensiActionPerformed
-        // TODO: Muat ulang data presensi dari SQLite sesuai filter Materi, Angkatan, Pertemuan, dan Tanggal
+        // TODO: Muat ulang data presensi dari SQLite sesuai filter Materi, Angkatan, dan Tanggal
         terapkanFilterDanTampilkan();
     }//GEN-LAST:event_btnMuatPresensiActionPerformed
 
@@ -612,12 +590,11 @@ public class presensiGuru extends javax.swing.JPanel {
             tblPresensi.getCellEditor().stopCellEditing();
         }
         String materi = (cmbMateri.getSelectedItem() != null) ? cmbMateri.getSelectedItem().toString() : "-";
-        String pertemuan = (cmbPertemuan.getSelectedItem() != null) ? cmbPertemuan.getSelectedItem().toString() : "-";
-        String tanggal = txtTanggalPertemuan.getText().trim();
+        String tanggal = txtTanggalPresensi.getText().trim();
 
         // TODO: Jalankan INSERT OR REPLACE ke tabel presensi SQLite untuk seluruh item di daftarTampil
         JOptionPane.showMessageDialog(this,
-                "Presensi berhasil disimpan untuk:\nMateri: " + materi + "\n" + pertemuan + " (" + tanggal + ")",
+                "Presensi berhasil disimpan untuk:\nMateri: " + materi + "\nTanggal: " + tanggal,
                 "Presensi Tersimpan", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnSimpanPresensiActionPerformed
 
@@ -637,14 +614,12 @@ public class presensiGuru extends javax.swing.JPanel {
     private javax.swing.JButton btnSimpanPresensi;
     private javax.swing.JComboBox<String> cmbAngkatan;
     private javax.swing.JComboBox<String> cmbMateri;
-    private javax.swing.JComboBox<String> cmbPertemuan;
     private javax.swing.JLabel lblAngkatan;
     private javax.swing.JLabel lblCari;
     private javax.swing.JLabel lblDaftarSiswa;
     private javax.swing.JLabel lblInfoEdit;
     private javax.swing.JLabel lblJudul;
     private javax.swing.JLabel lblMateri;
-    private javax.swing.JLabel lblPertemuan;
     private javax.swing.JLabel lblSubJudul;
     private javax.swing.JLabel lblTanggal;
     private javax.swing.JLabel lblTitleAlpa;
@@ -666,6 +641,6 @@ public class presensiGuru extends javax.swing.JPanel {
     private javax.swing.JScrollPane scrollPresensi;
     private javax.swing.JTable tblPresensi;
     private javax.swing.JTextField txtCariSiswa;
-    private javax.swing.JTextField txtTanggalPertemuan;
+    private javax.swing.JTextField txtTanggalPresensi;
     // End of variables declaration//GEN-END:variables
 }
