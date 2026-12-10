@@ -1,6 +1,5 @@
 package com.kkp.app;
 
-import com.kkp.app.theme.ThemeManager;
 import java.awt.Window;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;

@@ -1,4 +1,4 @@
-package com.kkp.app.theme;
+package com.kkp.app;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
@@ -21,7 +21,7 @@ public class ThemeManager {
     public static void init() {
         if (!initialized) {
             // Daftarkan folder resources/com/kkp/app/theme/ sebagai sumber styling global
-            FlatLaf.registerCustomDefaultsSource("com.kkp.app.theme");
+            FlatLaf.registerCustomDefaultsSource("theme");
             initialized = true;
         }
         terapkanTemaTersimpan();
@@ -40,7 +40,7 @@ public class ThemeManager {
 
     public static void terapkanTema(String mode) {
         if (!initialized) {
-            FlatLaf.registerCustomDefaultsSource("com.kkp.app.theme");
+            FlatLaf.registerCustomDefaultsSource("theme");
             initialized = true;
         }
         Preferences prefs = Preferences.userNodeForPackage(ThemeManager.class);
