@@ -4,25 +4,45 @@
  */
 package com.kkp.app;
 
+import com.kkp.app.admin.dashboardAdmin;
+import com.kkp.app.admin.dokumenAdmin;
+import com.kkp.app.admin.guruAdmin;
+import com.kkp.app.admin.jadwalAdmin;
+import com.kkp.app.admin.keuanganAdmin;
+import com.kkp.app.admin.siswaAdmin;
+import com.kkp.app.guru.dashboardGuru;
+import com.kkp.app.guru.dataDiriGuru;
+import com.kkp.app.guru.jadwalGuru;
+import com.kkp.app.guru.presensiGuru;
+import com.kkp.app.guru.tugasGuru;
+import com.kkp.app.siswa.dashboardSiswa;
+import com.kkp.app.siswa.dataDiriSiswa;
+import com.kkp.app.siswa.dokumenSiswa;
+import com.kkp.app.siswa.jadwalSiswa;
+import com.kkp.app.siswa.kuisionerSiswa;
+import com.kkp.app.siswa.nilaiSiswa;
+import com.kkp.app.siswa.pembayaranSiswa;
+import com.kkp.app.theme.ThemeManager;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
+import javax.swing.UIManager;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.swing.FontIcon;
 
 public class masterCanvas extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(masterCanvas.class.getName());
 
     // Variabel kontrol sidebar & animasi
@@ -41,6 +61,7 @@ public class masterCanvas extends javax.swing.JFrame {
     public masterCanvas(String role) {
         initComponents();
         setupHamburgerAndSidebar();
+        applyGlobalStyling();
         loadRolePages(role);
     }
 
@@ -51,8 +72,7 @@ public class masterCanvas extends javax.swing.JFrame {
         // Hapus teks bawaan "jButton1" & pasang ikon hamburger Ikonli
         btnHamMaster.setText("");
         btnHamSide.setText("");
-        btnHamMaster.setIcon(FontIcon.of(FontAwesomeSolid.BARS, 18));
-        btnHamSide.setIcon(FontIcon.of(FontAwesomeSolid.BARS, 18));
+        updateHamburgerIcons();
 
         // Siapkan wadah tombol menu di tengah sidebar
         menuContainer = new JPanel();
@@ -71,6 +91,27 @@ public class masterCanvas extends javax.swing.JFrame {
 
         // Event klik hamburger sidebar -> geser kiri (tutup)
         btnHamSide.addActionListener(e -> closeSidebar());
+
+        // Perbarui warna ikon otomatis saat tema berubah (Terang <-> Gelap)
+        UIManager.addPropertyChangeListener(evt -> {
+            if ("lookAndFeel".equals(evt.getPropertyName())) {
+                updateHamburgerIcons();
+            }
+        });
+    }
+
+    private void applyGlobalStyling() {
+        ThemeManager.applyStyleClass(sidebar, "sidebar");
+        ThemeManager.applyStyleClass(sidebarTop, "sidebar");
+        ThemeManager.applyStyleClass(menuContainer, "sidebar");
+    }
+
+    private void updateHamburgerIcons() {
+        Color iconColor = ThemeManager.isDarkMode()
+                ? Color.decode("#F3F4F6")
+                : Color.decode("#1E2022");
+        btnHamMaster.setIcon(FontIcon.of(FontAwesomeSolid.BARS, 18, iconColor));
+        btnHamSide.setIcon(FontIcon.of(FontAwesomeSolid.BARS, 18, iconColor));
     }
 
     private void openSidebar() {
@@ -127,35 +168,43 @@ public class masterCanvas extends javax.swing.JFrame {
     }
 
     private void loadRolePages(String role) {
-        setTitle("Sistem Informasi LPK - " + role.toUpperCase());
+        String roleAman = (role == null) ? "SISWA" : role.trim().toUpperCase();
+        setTitle("Sistem Informasi LPK - " + roleAman);
         menuContainer.removeAll();
         contentCanvas.removeAll();
 
         Map<String, JPanel> pages = new LinkedHashMap<>();
 
-        if ("SISWA".equalsIgnoreCase(role)) {
-            pages.put("Dashboard", createTempPanel("Dashboard Siswa"));
-            pages.put("Data Diri", createTempPanel("Data Diri Siswa"));
-            pages.put("Nilai", createTempPanel("Nilai Materi"));
-            pages.put("Jadwal & Presensi", createTempPanel("Jadwal & Presensi"));
-            pages.put("Tugas", createTempPanel("Tugas Siswa"));
-            pages.put("Pembayaran", createTempPanel("Pembayaran Tagihan"));
-            pages.put("Dokumen", createTempPanel("Dokumen & Sertifikat"));
-            pages.put("Kuisioner", createTempPanel("Kuisioner LPK & Guru"));
-        } else if ("GURU".equalsIgnoreCase(role)) {
-            pages.put("Dashboard", createTempPanel("Dashboard Guru"));
-            pages.put("Data Diri", createTempPanel("Data Diri Guru"));
-            pages.put("Presensi", createTempPanel("Presensi Siswa"));
-            pages.put("Jadwal", createTempPanel("Jadwal Mengajar"));
-            pages.put("Tugas & Nilai", createTempPanel("Tugas & Ujian"));
+        if ("SISWA".equals(roleAman)) {
+            pages.put("Dashboard", new dashboardSiswa());
+            pages.put("Data Diri", new dataDiriSiswa());
+            pages.put("Nilai", new nilaiSiswa());
+            pages.put("Jadwal & Presensi", new jadwalSiswa());
+            pages.put("Pembayaran", new pembayaranSiswa());
+            pages.put("Dokumen", new dokumenSiswa());
+            pages.put("Kuisioner", new kuisionerSiswa());
+        } else if ("GURU".equals(roleAman)) {
+            pages.put("Dashboard", new dashboardGuru());
+            pages.put("Data Diri", new dataDiriGuru());
+            pages.put("Presensi", new presensiGuru());
+            pages.put("Jadwal", new jadwalGuru());
+            pages.put("Tugas & Nilai", new tugasGuru());
         } else {
-            pages.put("Dashboard", createTempPanel("Dashboard Admin"));
-            pages.put("Siswa", createTempPanel("Data Siswa & Angkatan"));
-            pages.put("Guru", createTempPanel("Data Guru"));
-            pages.put("Keuangan", createTempPanel("Tagihan & Pemasukan"));
-            pages.put("Dokumen", createTempPanel("Verifikasi Dokumen & Sertifikat"));
-            pages.put("Jadwal", createTempPanel("CRUD Jadwal"));
+            pages.put("Dashboard", new dashboardAdmin());
+            pages.put("Siswa", new siswaAdmin());
+            pages.put("Guru", new guruAdmin());
+            pages.put("Keuangan", new keuanganAdmin());
+            pages.put("Dokumen", new dokumenAdmin());
+            pages.put("Jadwal", new jadwalAdmin());
         }
+
+        // Tab Pengaturan tersedia untuk semua role (Siswa, Guru, Admin)
+        setting panelSetting = new setting(() -> {
+            this.dispose();
+            // Panggil kembali frame Login milikmu di sini setelah logout, contoh:
+            // new LoginForm().setVisible(true);
+        });
+        pages.put("Pengaturan", panelSetting);
 
         CardLayout cardLayout = (CardLayout) contentCanvas.getLayout();
         ButtonGroup navGroup = new ButtonGroup();
@@ -180,14 +229,10 @@ public class masterCanvas extends javax.swing.JFrame {
                 isFirst = false;
             }
         }
-    }
 
-    private JPanel createTempPanel(String title) {
-        JPanel p = new JPanel(new BorderLayout());
-        p.add(new JLabel(title, SwingConstants.CENTER), BorderLayout.CENTER);
-        return p;
+        menuContainer.revalidate();
+        menuContainer.repaint();
     }
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -235,25 +280,10 @@ public class masterCanvas extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+        ThemeManager.init();
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new masterCanvas().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new masterCanvas("ADMIN").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

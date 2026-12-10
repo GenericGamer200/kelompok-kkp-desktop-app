@@ -1,21 +1,11 @@
 package com.kkp.app;
 
-import com.formdev.flatlaf.FlatDarkLaf;
-import com.formdev.flatlaf.FlatLaf;
-import com.formdev.flatlaf.FlatLightLaf;
+import com.kkp.app.theme.ThemeManager;
 import java.awt.Window;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.util.prefs.Preferences;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 public class setting extends javax.swing.JPanel {
-
-    private static final String PREF_KEY_TEMA = "app_theme_mode";
-    public static final String TEMA_SISTEM = "sistem";
-    public static final String TEMA_TERANG = "terang";
-    public static final String TEMA_GELAP = "gelap";
 
     private Runnable onLogoutAction;
 
@@ -34,75 +24,18 @@ public class setting extends javax.swing.JPanel {
     }
 
     private void muatPreferensiTema() {
-        Preferences prefs = Preferences.userNodeForPackage(setting.class);
-        String mode = prefs.get(PREF_KEY_TEMA, TEMA_SISTEM);
-
+        String mode = ThemeManager.getModeTersimpan();
         switch (mode) {
-            case TEMA_TERANG:
+            case ThemeManager.TEMA_TERANG:
                 rbTerang.setSelected(true);
                 break;
-            case TEMA_GELAP:
+            case ThemeManager.TEMA_GELAP:
                 rbGelap.setSelected(true);
                 break;
             default:
                 rbIkutSistem.setSelected(true);
                 break;
         }
-    }
-
-    public static void terapkanTemaTersimpan() {
-        Preferences prefs = Preferences.userNodeForPackage(setting.class);
-        String mode = prefs.get(PREF_KEY_TEMA, TEMA_SISTEM);
-        terapkanTema(mode);
-    }
-
-    public static void terapkanTema(String mode) {
-        Preferences prefs = Preferences.userNodeForPackage(setting.class);
-        prefs.put(PREF_KEY_TEMA, mode);
-
-        try {
-            boolean pakaiGelap;
-            if (TEMA_GELAP.equals(mode)) {
-                pakaiGelap = true;
-            } else if (TEMA_TERANG.equals(mode)) {
-                pakaiGelap = false;
-            } else {
-                pakaiGelap = apakahSistemModeGelap();
-            }
-
-            if (pakaiGelap) {
-                FlatDarkLaf.setup();
-            } else {
-                FlatLightLaf.setup();
-            }
-            FlatLaf.updateUI();
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
-    }
-
-    private static boolean apakahSistemModeGelap() {
-        String os = System.getProperty("os.name", "").toLowerCase();
-        if (os.contains("win")) {
-            try {
-                Process process = new ProcessBuilder(
-                        "reg", "query",
-                        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
-                        "/v", "AppsUseLightTheme"
-                ).start();
-                try (BufferedReader reader = new BufferedReader(
-                        new InputStreamReader(process.getInputStream()))) {
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        if (line.contains("AppsUseLightTheme")) {
-                            return line.trim().endsWith("0x0");
-                        }
-                    }
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        return false;
     }
 
     @SuppressWarnings("unchecked")
@@ -270,15 +203,15 @@ public class setting extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void rbIkutSistemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbIkutSistemActionPerformed
-        terapkanTema(TEMA_SISTEM);
+        ThemeManager.terapkanTema(ThemeManager.TEMA_SISTEM);
     }//GEN-LAST:event_rbIkutSistemActionPerformed
 
     private void rbTerangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbTerangActionPerformed
-        terapkanTema(TEMA_TERANG);
+       ThemeManager.terapkanTema(ThemeManager.TEMA_TERANG);
     }//GEN-LAST:event_rbTerangActionPerformed
 
     private void rbGelapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbGelapActionPerformed
-        terapkanTema(TEMA_GELAP);
+        ThemeManager.terapkanTema(ThemeManager.TEMA_GELAP);
     }//GEN-LAST:event_rbGelapActionPerformed
 
     private void btnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeluarActionPerformed
