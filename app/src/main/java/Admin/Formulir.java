@@ -1,26 +1,29 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-package Pendaftaran;
+package Admin;
 
 /**
  *
  * @author Ahmad Faisal
  */
-public class form extends javax.swing.JFrame {
+public class Formulir extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(form.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Formulir.class.getName());
 
-    /**
-     * Creates new form form
-     */
-    public form() {
+   
+    public Formulir(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
         initComponents();
         pasangLogoHeader();
         setResizable(false);
         perbaruiStatusFieldPendaftaran();
         keTabBerikutnya();
+    setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+    if (jTabbedPane1 != null && jTabbedPane1.getTabCount() > 0) {
+        jTabbedPane1.setSelectedIndex(0); // mulai dari tab Data Pribadi
+    }
         
         jScrollPane3.getVerticalScrollBar().setUnitIncrement(16);
         jScrollPane3.getHorizontalScrollBar().setUnitIncrement(16);
@@ -82,7 +85,6 @@ public class form extends javax.swing.JFrame {
         buttonGroup2 = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jPanel4 = new javax.swing.JPanel();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -199,6 +201,8 @@ public class form extends javax.swing.JFrame {
         jPanel8 = new javax.swing.JPanel();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        jLabel68 = new javax.swing.JLabel();
+        jCombojenis1 = new javax.swing.JComboBox<>();
         jPanel10 = new javax.swing.JPanel();
         jLabel18 = new javax.swing.JLabel();
         jButtonskbn = new javax.swing.JButton();
@@ -216,9 +220,7 @@ public class form extends javax.swing.JFrame {
         jButton7 = new javax.swing.JButton();
         jButton8 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(245, 246, 248));
-        setPreferredSize(new java.awt.Dimension(823, 720));
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(0, 0, 0)));
@@ -234,7 +236,7 @@ public class form extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
-                .addContainerGap(449, Short.MAX_VALUE))
+                .addContainerGap(374, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -244,8 +246,6 @@ public class form extends javax.swing.JFrame {
         );
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
-
-        jPanel4.setLayout(new java.awt.BorderLayout());
 
         jTabbedPane1.setBackground(new java.awt.Color(255, 255, 255));
         jTabbedPane1.setTabLayoutPolicy(javax.swing.JTabbedPane.SCROLL_TAB_LAYOUT);
@@ -299,7 +299,7 @@ public class form extends javax.swing.JFrame {
         jPanel7Layout.setHorizontalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
-                .addContainerGap(628, Short.MAX_VALUE)
+                .addContainerGap(553, Short.MAX_VALUE)
                 .addComponent(jButton2)
                 .addGap(18, 18, 18)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -397,7 +397,7 @@ public class form extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jComboBox18, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 546, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 563, Short.MAX_VALUE)
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -427,7 +427,7 @@ public class form extends javax.swing.JFrame {
         jPanel9Layout.setHorizontalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel9Layout.createSequentialGroup()
-                .addContainerGap(628, Short.MAX_VALUE)
+                .addContainerGap(553, Short.MAX_VALUE)
                 .addComponent(jButton6)
                 .addGap(18, 18, 18)
                 .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -489,7 +489,7 @@ public class form extends javax.swing.JFrame {
                             .addComponent(jLabel16, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jComboBox17, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jTextField7, javax.swing.GroupLayout.Alignment.LEADING))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 182, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel14)
                             .addComponent(jLabel15)
@@ -536,7 +536,7 @@ public class form extends javax.swing.JFrame {
                 .addComponent(jLabel17)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 530, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 547, Short.MAX_VALUE)
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -794,7 +794,7 @@ public class form extends javax.swing.JFrame {
                         .addComponent(jLabel59)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jComboBox15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 198, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 215, Short.MAX_VALUE)
                 .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
@@ -805,11 +805,11 @@ public class form extends javax.swing.JFrame {
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 879, Short.MAX_VALUE)
+            .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 804, Short.MAX_VALUE)
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 1025, Short.MAX_VALUE)
+            .addComponent(jScrollPane3)
         );
 
         jTabbedPane1.addTab("Data Orang Tua/Wali", jPanel5);
@@ -823,10 +823,8 @@ public class form extends javax.swing.JFrame {
 
         jLabel64.setText("Paket Pembelajaran");
 
-        buttonGroup1.add(jRadioButton1);
         jRadioButton1.setText("Reguler");
 
-        buttonGroup1.add(jRadioButton2);
         jRadioButton2.setText("Ekstensi");
 
         jLabel65.setText("Fasilitas");
@@ -843,7 +841,6 @@ public class form extends javax.swing.JFrame {
         jCheckBox4.setText("Residensial ");
         jCheckBox4.addActionListener(this::jCheckBox4ActionPerformed);
 
-        jCheckBox5.setSelected(true);
         jCheckBox5.setText("KTA");
         jCheckBox5.setEnabled(false);
 
@@ -857,23 +854,17 @@ public class form extends javax.swing.JFrame {
 
         jLabel66.setText("Ukuran Baju");
 
-        buttonGroup2.add(jRadioButton3);
         jRadioButton3.setText("S");
 
-        buttonGroup2.add(jRadioButton4);
         jRadioButton4.setText("M");
 
-        buttonGroup2.add(jRadioButton5);
         jRadioButton5.setText("L");
 
-        buttonGroup2.add(jRadioButton6);
         jRadioButton6.setText("XL");
 
-        buttonGroup2.add(jRadioButton7);
         jRadioButton7.setText("XXXL");
         jRadioButton7.addActionListener(this::jRadioButton7ActionPerformed);
 
-        buttonGroup2.add(jRadioButton8);
         jRadioButton8.setText("XXL");
         jRadioButton8.addActionListener(this::jRadioButton8ActionPerformed);
 
@@ -899,7 +890,7 @@ public class form extends javax.swing.JFrame {
         jPanel8Layout.setHorizontalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
-                .addContainerGap(628, Short.MAX_VALUE)
+                .addContainerGap(553, Short.MAX_VALUE)
                 .addComponent(jButton4)
                 .addGap(18, 18, 18)
                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -915,55 +906,67 @@ public class form extends javax.swing.JFrame {
                 .addGap(32, 32, 32))
         );
 
+        jLabel68.setText("Program");
+
+        jCombojenis1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ginou Jisshu", "SSW", "Les Bahasa Jepang" }));
+        jCombojenis1.addActionListener(this::jCombojenis1ActionPerformed);
+
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
+            .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel6Layout.createSequentialGroup()
                 .addGap(125, 125, 125)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(jPanel6Layout.createSequentialGroup()
-                            .addComponent(jRadioButton1)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(jRadioButton2))
-                        .addComponent(jLabel63)
-                        .addComponent(jCombojenis, 0, 194, Short.MAX_VALUE)
-                        .addComponent(jLabel64)
-                        .addComponent(jLabel25)
-                        .addComponent(jtextnamalpk))
-                    .addComponent(jLabel67)
-                    .addComponent(jcombotingkatp, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel65)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel68)
+                            .addComponent(jCombojenis1, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jCheckBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(43, 43, 43)
+                            .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(jPanel6Layout.createSequentialGroup()
+                                    .addComponent(jRadioButton1)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(jRadioButton2))
+                                .addComponent(jLabel63)
+                                .addComponent(jCombojenis, 0, 194, Short.MAX_VALUE)
+                                .addComponent(jLabel64)
+                                .addComponent(jLabel25)
+                                .addComponent(jtextnamalpk))
+                            .addComponent(jLabel67)
+                            .addComponent(jcombotingkatp, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jCheckBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCheckBox6, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addComponent(jCheckBox4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 284, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel66)
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jRadioButton3)
-                            .addComponent(jRadioButton6))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jRadioButton4)
-                            .addComponent(jRadioButton8))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jRadioButton7)
-                            .addComponent(jRadioButton5))))
-                .addGap(16, 16, 16))
-            .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel65)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jCheckBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(43, 43, 43)
+                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jCheckBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jCheckBox6, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addComponent(jCheckBox4)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 284, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel66)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jRadioButton3)
+                                    .addComponent(jRadioButton6))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jRadioButton4)
+                                    .addComponent(jRadioButton8))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jRadioButton7)
+                                    .addComponent(jRadioButton5))))
+                        .addGap(16, 16, 16))))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1017,7 +1020,11 @@ public class form extends javax.swing.JFrame {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jRadioButton1)
                     .addComponent(jRadioButton2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 618, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel68)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jCombojenis1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 567, Short.MAX_VALUE)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -1072,7 +1079,7 @@ public class form extends javax.swing.JFrame {
         jPanel11Layout.setHorizontalGroup(
             jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
-                .addContainerGap(628, Short.MAX_VALUE)
+                .addContainerGap(553, Short.MAX_VALUE)
                 .addComponent(jButton8)
                 .addGap(18, 18, 18)
                 .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1145,30 +1152,28 @@ public class form extends javax.swing.JFrame {
                         .addComponent(jLabel23)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButtonakta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 632, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 649, Short.MAX_VALUE)
                 .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         jTabbedPane1.addTab("Dokumen", jPanel10);
 
-        jPanel4.add(jTabbedPane1, java.awt.BorderLayout.CENTER);
-
-        getContentPane().add(jPanel4, java.awt.BorderLayout.CENTER);
+        getContentPane().add(jTabbedPane1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField2ActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_jTextField3ActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
         // TODO add your handling code here:
@@ -1178,9 +1183,37 @@ public class form extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField6ActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        keTabBerikutnya();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField5ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        keTabBerikutnya();
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField9ActionPerformed
+
+    private void jTextField7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField7ActionPerformed
+
+    private void jTextField10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField10ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField10ActionPerformed
 
     private void jTextField26ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField26ActionPerformed
         // TODO add your handling code here:
@@ -1214,249 +1247,242 @@ public class form extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField35ActionPerformed
 
-    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField5ActionPerformed
-
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton6ActionPerformed
-
-    private void jTextField7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField7ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField7ActionPerformed
-
-    private void jTextField10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField10ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField10ActionPerformed
-
-    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField9ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField9ActionPerformed
-
-    private void jButtonskbnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonskbnActionPerformed
-       javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-chooser.setDialogTitle("Pilih File Surat Keterangan Bebas Narkoba");
-chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-        "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-    java.io.File file = chooser.getSelectedFile();
-    String nama = file.getName().toLowerCase();
-    boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-            || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-    if (!ekstensiValid) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-        return;
-    }
-
-    // Contoh menampilkan file terpilih di bawah tombol
-    jButtonskbn.setForeground(new java.awt.Color(34, 139, 34));
-    jButtonskbn.setText("File terpilih: " + file.getName());
-}
-    }//GEN-LAST:event_jButtonskbnActionPerformed
-
-    private void jButtonsksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonsksActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-chooser.setDialogTitle("Pilih File Surat Keterangan Sehat");
-chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-        "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-    java.io.File file = chooser.getSelectedFile();
-    String nama = file.getName().toLowerCase();
-    boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-            || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-    if (!ekstensiValid) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-        return;
-    }
-
-    // Contoh menampilkan file terpilih di bawah tombol
-    jButtonsks.setForeground(new java.awt.Color(34, 139, 34));
-    jButtonsks.setText("File terpilih: " + file.getName());
-}
-    }//GEN-LAST:event_jButtonsksActionPerformed
-
-    private void jButtonktpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonktpActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-chooser.setDialogTitle("Pilih File Kartu Tanda Penduduk");
-chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-        "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-    java.io.File file = chooser.getSelectedFile();
-    String nama = file.getName().toLowerCase();
-    boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-            || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-    if (!ekstensiValid) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-        return;
-    }
-
-    // Contoh menampilkan file terpilih di bawah tombol
-    jButtonktp.setForeground(new java.awt.Color(34, 139, 34));
-    jButtonktp.setText("File terpilih: " + file.getName());
-}
-    }//GEN-LAST:event_jButtonktpActionPerformed
-
-    private void jButtonijazahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonijazahActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-chooser.setDialogTitle("Pilih File Ijazah");
-chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-        "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-    java.io.File file = chooser.getSelectedFile();
-    String nama = file.getName().toLowerCase();
-    boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-            || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-    if (!ekstensiValid) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-        return;
-    }
-
-    // Contoh menampilkan file terpilih di bawah tombol
-    jButtonijazah.setForeground(new java.awt.Color(34, 139, 34));
-    jButtonijazah.setText("File terpilih: " + file.getName());
-}
-    }//GEN-LAST:event_jButtonijazahActionPerformed
-
-    private void jButtonkkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonkkActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-chooser.setDialogTitle("Pilih File Kartu Keluarga");
-chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-        "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-    java.io.File file = chooser.getSelectedFile();
-    String nama = file.getName().toLowerCase();
-    boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-            || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-    if (!ekstensiValid) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-        return;
-    }
-
-    // Contoh menampilkan file terpilih di bawah tombol
-    jButtonkk.setForeground(new java.awt.Color(34, 139, 34));
-    jButtonkk.setText("File terpilih: " + file.getName());
-}
-    }//GEN-LAST:event_jButtonkkActionPerformed
-
-    private void jButtonaktaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonaktaActionPerformed
-       javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-chooser.setDialogTitle("Pilih File Akta Kelahiran");
-chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-        "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-    java.io.File file = chooser.getSelectedFile();
-    String nama = file.getName().toLowerCase();
-    boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-            || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-    if (!ekstensiValid) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-        return;
-    }
-
-    // Contoh menampilkan file terpilih di bawah tombol
-    jButtonakta.setForeground(new java.awt.Color(34, 139, 34));
-    jButtonakta.setText("File terpilih: " + file.getName());
-}
-    }//GEN-LAST:event_jButtonaktaActionPerformed
-
-    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton8ActionPerformed
+    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+        keTabBerikutnya();
+    }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton10ActionPerformed
 
+    private void jCombojenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCombojenisActionPerformed
+        perbaruiStatusFieldPendaftaran();
+    }//GEN-LAST:event_jCombojenisActionPerformed
+
     private void jCheckBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jCheckBox2ActionPerformed
-
-    private void jCheckBox6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox6ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox6ActionPerformed
 
     private void jCheckBox4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jCheckBox4ActionPerformed
 
-    private void jRadioButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton8ActionPerformed
+    private void jCheckBox6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox6ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton8ActionPerformed
+    }//GEN-LAST:event_jCheckBox6ActionPerformed
 
     private void jRadioButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton7ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jRadioButton7ActionPerformed
 
+    private void jRadioButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jRadioButton8ActionPerformed
+
     private void jtextnamalpkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtextnamalpkActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jtextnamalpkActionPerformed
-
-    private void jCombojenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCombojenisActionPerformed
-        perbaruiStatusFieldPendaftaran();
-    }//GEN-LAST:event_jCombojenisActionPerformed
-
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
-
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        keTabBerikutnya();
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-       keTabBerikutnya();
-    }//GEN-LAST:event_jButton5ActionPerformed
-
-    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
-        keTabBerikutnya();
-    }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         keTabBerikutnya();
     }//GEN-LAST:event_jButton3ActionPerformed
 
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jCombojenis1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCombojenis1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCombojenis1ActionPerformed
+
+    private void jButtonskbnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonskbnActionPerformed
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setDialogTitle("Pilih File Surat Keterangan Bebas Narkoba");
+        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
+
+    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        String nama = file.getName().toLowerCase();
+        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
+        || nama.endsWith(".png") || nama.endsWith(".pdf");
+
+        if (!ekstensiValid) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
+            return;
+        }
+
+        // Contoh menampilkan file terpilih di bawah tombol
+        jButtonskbn.setForeground(new java.awt.Color(34, 139, 34));
+        jButtonskbn.setText("File terpilih: " + file.getName());
+        }
+    }//GEN-LAST:event_jButtonskbnActionPerformed
+
+    private void jButtonsksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonsksActionPerformed
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setDialogTitle("Pilih File Surat Keterangan Sehat");
+        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
+
+    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        String nama = file.getName().toLowerCase();
+        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
+        || nama.endsWith(".png") || nama.endsWith(".pdf");
+
+        if (!ekstensiValid) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
+            return;
+        }
+
+        // Contoh menampilkan file terpilih di bawah tombol
+        jButtonsks.setForeground(new java.awt.Color(34, 139, 34));
+        jButtonsks.setText("File terpilih: " + file.getName());
+        }
+    }//GEN-LAST:event_jButtonsksActionPerformed
+
+    private void jButtonktpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonktpActionPerformed
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setDialogTitle("Pilih File Kartu Tanda Penduduk");
+        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
+
+    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        String nama = file.getName().toLowerCase();
+        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
+        || nama.endsWith(".png") || nama.endsWith(".pdf");
+
+        if (!ekstensiValid) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
+            return;
+        }
+
+        // Contoh menampilkan file terpilih di bawah tombol
+        jButtonktp.setForeground(new java.awt.Color(34, 139, 34));
+        jButtonktp.setText("File terpilih: " + file.getName());
+        }
+    }//GEN-LAST:event_jButtonktpActionPerformed
+
+    private void jButtonijazahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonijazahActionPerformed
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setDialogTitle("Pilih File Ijazah");
+        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
+
+    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        String nama = file.getName().toLowerCase();
+        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
+        || nama.endsWith(".png") || nama.endsWith(".pdf");
+
+        if (!ekstensiValid) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
+            return;
+        }
+
+        // Contoh menampilkan file terpilih di bawah tombol
+        jButtonijazah.setForeground(new java.awt.Color(34, 139, 34));
+        jButtonijazah.setText("File terpilih: " + file.getName());
+        }
+    }//GEN-LAST:event_jButtonijazahActionPerformed
+
+    private void jButtonkkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonkkActionPerformed
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setDialogTitle("Pilih File Kartu Keluarga");
+        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
+
+    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        String nama = file.getName().toLowerCase();
+        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
+        || nama.endsWith(".png") || nama.endsWith(".pdf");
+
+        if (!ekstensiValid) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
+            return;
+        }
+
+        // Contoh menampilkan file terpilih di bawah tombol
+        jButtonkk.setForeground(new java.awt.Color(34, 139, 34));
+        jButtonkk.setText("File terpilih: " + file.getName());
+        }
+    }//GEN-LAST:event_jButtonkkActionPerformed
+
+    private void jButtonaktaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonaktaActionPerformed
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setDialogTitle("Pilih File Akta Kelahiran");
+        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
+
+    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        String nama = file.getName().toLowerCase();
+        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
+        || nama.endsWith(".png") || nama.endsWith(".pdf");
+
+        if (!ekstensiValid) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
+            return;
+        }
+
+        // Contoh menampilkan file terpilih di bawah tombol
+        jButtonakta.setForeground(new java.awt.Color(34, 139, 34));
+        jButtonakta.setText("File terpilih: " + file.getName());
+        }
+    }//GEN-LAST:event_jButtonaktaActionPerformed
+
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
         keTabBerikutnya();
     }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton8ActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-    try {
-        for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-            if ("Nimbus".equals(info.getName())) {
-                javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                break;
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
             }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-    } catch (Exception ex) {
-        ex.printStackTrace();
-    }
+        //</editor-fold>
 
-    java.awt.EventQueue.invokeLater(() -> {
-        new form().setVisible(true);
-    });
-}
+        /* Create and display the dialog */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                Formulir dialog = new Formulir(new javax.swing.JFrame(), true);
+                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowClosing(java.awt.event.WindowEvent e) {
+                        System.exit(0);
+                    }
+                });
+                dialog.setVisible(true);
+            }
+        });
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;
@@ -1493,6 +1519,7 @@ if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
     private javax.swing.JComboBox<String> jComboBox17;
     private javax.swing.JComboBox<String> jComboBox18;
     private javax.swing.JComboBox<String> jCombojenis;
+    private javax.swing.JComboBox<String> jCombojenis1;
     private com.toedter.calendar.JDateChooser jDateChooser1;
     private com.toedter.calendar.JDateChooser jDateChooser6;
     private com.toedter.calendar.JDateChooser jDateChooser7;
@@ -1545,6 +1572,7 @@ if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
     private javax.swing.JLabel jLabel65;
     private javax.swing.JLabel jLabel66;
     private javax.swing.JLabel jLabel67;
+    private javax.swing.JLabel jLabel68;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
@@ -1555,7 +1583,6 @@ if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
