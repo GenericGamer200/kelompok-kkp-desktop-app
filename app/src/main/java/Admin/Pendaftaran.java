@@ -16,11 +16,25 @@ public class Pendaftaran extends javax.swing.JPanel {
     public Pendaftaran() {
         initComponents();
         pasangGambar ();
-        
+         jTextField1.putClientProperty(
+        com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
+        "Cari nama, No.Pendaftaran, NIK"
+);
+    }
+    private void perbaruiTotalPendaftar() {
+        // Sesuaikan 'jTable1' dengan nama variabel JTable Anda
+        int jumlah = jTable1.getRowCount();
+        // Sesuaikan 'lblTotalPendaftar' dengan nama variabel JLabel angka (yang bertuliskan 200)
+        jLabel3.setText(String.valueOf(jumlah));
     }
     
+   
+    
     private void pasangGambar() {
-        jLabel4.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/mdi--account-plus.svg", 50, 50));
+        jLabel4.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/user-plus-svgrepo-com.svg", 35, 35));
+        jLabel4.setIconTextGap(6);
+        jLabel8.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/checklist-svgrepo-com.svg", 35, 35));
+        jLabel8.setIconTextGap(6);
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -54,6 +68,9 @@ public class Pendaftaran extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         roundedPanel5 = new Components.RoundedPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
 
         setPreferredSize(new java.awt.Dimension(628, 720));
         setLayout(new java.awt.BorderLayout());
@@ -88,7 +105,6 @@ public class Pendaftaran extends javax.swing.JPanel {
 
         roundedPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTextField1.setText("Cari nama, No.Pendaftaran, NIK");
         jTextField1.setToolTipText("");
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
@@ -150,13 +166,10 @@ public class Pendaftaran extends javax.swing.JPanel {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
-                "No. Pendaftaran", "Nama Peserta", "NIK", "Program", "Tgl. Daftar"
+                "No. Pendaftaran", "Nama Peserta", "NIK", "Program", "Status Berkas", "Tgl. Daftar"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
@@ -207,42 +220,66 @@ public class Pendaftaran extends javax.swing.JPanel {
         roundedPanel4Layout.setHorizontalGroup(
             roundedPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(roundedPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(12, 12, 12)
+                .addGroup(roundedPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel2)
                     .addGroup(roundedPanel4Layout.createSequentialGroup()
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel3))
-                    .addComponent(jLabel2))
-                .addContainerGap(19, Short.MAX_VALUE))
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
         roundedPanel4Layout.setVerticalGroup(
             roundedPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedPanel4Layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addGroup(roundedPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(roundedPanel4Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel3)))
-                .addContainerGap(68, Short.MAX_VALUE))
+                .addGap(24, 24, 24)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(roundedPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(85, Short.MAX_VALUE))
         );
 
         jPanel4.add(roundedPanel4);
 
         roundedPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setText("Berkas Diverifikasi");
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel7.setText("200");
+
+        jLabel8.setAlignmentX(0.5F);
+        jLabel8.setMaximumSize(new java.awt.Dimension(100, 100));
+        jLabel8.setMinimumSize(new java.awt.Dimension(64, 64));
+        jLabel8.setPreferredSize(new java.awt.Dimension(64, 64));
+
         javax.swing.GroupLayout roundedPanel5Layout = new javax.swing.GroupLayout(roundedPanel5);
         roundedPanel5.setLayout(roundedPanel5Layout);
         roundedPanel5Layout.setHorizontalGroup(
             roundedPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 180, Short.MAX_VALUE)
+            .addGroup(roundedPanel5Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(roundedPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel6)
+                    .addGroup(roundedPanel5Layout.createSequentialGroup()
+                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
         roundedPanel5Layout.setVerticalGroup(
             roundedPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 174, Short.MAX_VALUE)
+            .addGroup(roundedPanel5Layout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(roundedPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(61, Short.MAX_VALUE))
         );
 
         jPanel4.add(roundedPanel5);
@@ -263,9 +300,10 @@ public class Pendaftaran extends javax.swing.JPanel {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
     java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
     java.awt.Frame frameOwner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
-    Formulir dialogFormulir = new Formulir(frameOwner, true);
-    dialogFormulir.setLocationRelativeTo(frameOwner);
-    dialogFormulir.setVisible(true);
+    Formulir dialog = new Formulir(frameOwner, true);
+    dialog.setLocationRelativeTo(null); // ganti jadi dialog.setLocationRelativeTo(win); jika ingin di tengah window Main
+    dialog.setVisible(true);
+    
     }//GEN-LAST:event_jButton2ActionPerformed
 
 
@@ -280,6 +318,9 @@ public class Pendaftaran extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

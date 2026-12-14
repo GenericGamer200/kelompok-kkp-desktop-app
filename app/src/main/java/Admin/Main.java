@@ -19,6 +19,8 @@ public class Main extends javax.swing.JFrame {
         initComponents();
         pasangLogoHeader();
         tampilkanPanel(new Admin.Dashboard());
+        setResizable(false);
+        setLocationRelativeTo(null);
     }
     void tampilkanPanel(javax.swing.JPanel panelBaru) {
     panelKonten.setLayout(new java.awt.BorderLayout());
@@ -77,10 +79,12 @@ public class Main extends javax.swing.JFrame {
 
         jButton4.setText("Pembayaran");
         jButton4.setBorderPainted(false);
+        jButton4.addActionListener(this::jButton4ActionPerformed);
         jPanel1.add(jButton4);
 
         jButton3.setText("Seleksi");
         jButton3.setBorderPainted(false);
+        jButton3.addActionListener(this::jButton3ActionPerformed);
         jPanel1.add(jButton3);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.LINE_START);
@@ -108,6 +112,14 @@ public class Main extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         tampilkanPanel(new Admin.Pendaftaran());
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        tampilkanPanel(new Admin.Pembayaran());
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        tampilkanPanel(new Admin.Seleksi());
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments

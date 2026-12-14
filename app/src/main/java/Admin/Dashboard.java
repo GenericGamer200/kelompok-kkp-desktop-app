@@ -15,10 +15,16 @@ public class Dashboard extends javax.swing.JPanel {
      */
     public Dashboard() {
         initComponents();
+        pasangGambar();
     }
-    
-  
-    
+    private void pasangGambar() {
+    jLabel11.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/user-plus-svgrepo-com.svg", 35, 35));
+    jLabel11.setIconTextGap(6);
+    jLabel12.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/correct-checklist-list-document-extension-format-folder-svgrepo-com.svg", 35, 35));
+    jLabel12.setIconTextGap(6);
+    jLabel15.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/profits-graph-svgrepo-com.svg", 35, 35));
+    jLabel15.setIconTextGap(6);
+ }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -32,15 +38,18 @@ public class Dashboard extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
-        jPanel5 = new javax.swing.JPanel();
-        jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         panelAtas = new Components.RoundedPanel();
         roundedPanel6 = new Components.RoundedPanel();
-        roundedPanel7 = new Components.RoundedPanel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
         roundedPanel8 = new Components.RoundedPanel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
         roundedPanel9 = new Components.RoundedPanel();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
         roundedPanel1 = new Components.RoundedPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -62,7 +71,7 @@ public class Dashboard extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
-                .addContainerGap(489, Short.MAX_VALUE))
+                .addContainerGap(597, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -76,123 +85,82 @@ public class Dashboard extends javax.swing.JPanel {
 
         jPanel2.setLayout(new java.awt.BorderLayout());
 
-        jPanel4.setPreferredSize(new java.awt.Dimension(20, 330));
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 430, Short.MAX_VALUE)
-        );
-
-        jPanel2.add(jPanel4, java.awt.BorderLayout.LINE_START);
-
-        jPanel5.setPreferredSize(new java.awt.Dimension(20, 410));
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 430, Short.MAX_VALUE)
-        );
-
-        jPanel2.add(jPanel5, java.awt.BorderLayout.LINE_END);
-
-        jPanel6.setPreferredSize(new java.awt.Dimension(698, 20));
-
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 698, Short.MAX_VALUE)
-        );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-
-        jPanel2.add(jPanel6, java.awt.BorderLayout.PAGE_END);
-
         jPanel7.setLayout(new java.awt.BorderLayout());
 
-        panelAtas.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panelAtas.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         panelAtas.setPreferredSize(new java.awt.Dimension(658, 130));
         panelAtas.setLayout(new java.awt.GridLayout(1, 4, 30, 0));
 
         roundedPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        roundedPanel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 1, 1, 1));
         roundedPanel6.setBorderColor(new java.awt.Color(204, 204, 204));
+        roundedPanel6.setLayout(new java.awt.GridLayout(3, 1));
 
-        javax.swing.GroupLayout roundedPanel6Layout = new javax.swing.GroupLayout(roundedPanel6);
-        roundedPanel6.setLayout(roundedPanel6Layout);
-        roundedPanel6Layout.setHorizontalGroup(
-            roundedPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 132, Short.MAX_VALUE)
-        );
-        roundedPanel6Layout.setVerticalGroup(
-            roundedPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 90, Short.MAX_VALUE)
-        );
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel11.setText("Total Pendaftar");
+        jLabel11.setMaximumSize(new java.awt.Dimension(220, 36));
+        jLabel11.setMinimumSize(new java.awt.Dimension(120, 28));
+        jLabel11.setName(""); // NOI18N
+        jLabel11.setPreferredSize(new java.awt.Dimension(160, 32));
+        roundedPanel6.add(jLabel11);
+
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel13.setText("200");
+        roundedPanel6.add(jLabel13);
 
         panelAtas.add(roundedPanel6);
 
-        roundedPanel7.setBackground(new java.awt.Color(255, 255, 255));
-        roundedPanel7.setBorderColor(new java.awt.Color(204, 204, 204));
-
-        javax.swing.GroupLayout roundedPanel7Layout = new javax.swing.GroupLayout(roundedPanel7);
-        roundedPanel7.setLayout(roundedPanel7Layout);
-        roundedPanel7Layout.setHorizontalGroup(
-            roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 132, Short.MAX_VALUE)
-        );
-        roundedPanel7Layout.setVerticalGroup(
-            roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 90, Short.MAX_VALUE)
-        );
-
-        panelAtas.add(roundedPanel7);
-
         roundedPanel8.setBackground(new java.awt.Color(255, 255, 255));
+        roundedPanel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 1, 1, 1));
         roundedPanel8.setBorderColor(new java.awt.Color(204, 204, 204));
+        roundedPanel8.setLayout(new java.awt.GridLayout(3, 1));
 
-        javax.swing.GroupLayout roundedPanel8Layout = new javax.swing.GroupLayout(roundedPanel8);
-        roundedPanel8.setLayout(roundedPanel8Layout);
-        roundedPanel8Layout.setHorizontalGroup(
-            roundedPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 132, Short.MAX_VALUE)
-        );
-        roundedPanel8Layout.setVerticalGroup(
-            roundedPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 90, Short.MAX_VALUE)
-        );
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel12.setText("Lolos Seleksi");
+        jLabel12.setMaximumSize(new java.awt.Dimension(220, 36));
+        jLabel12.setMinimumSize(new java.awt.Dimension(120, 28));
+        jLabel12.setName(""); // NOI18N
+        jLabel12.setPreferredSize(new java.awt.Dimension(160, 32));
+        roundedPanel8.add(jLabel12);
+
+        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel14.setText("200");
+        roundedPanel8.add(jLabel14);
 
         panelAtas.add(roundedPanel8);
 
         roundedPanel9.setBackground(new java.awt.Color(255, 255, 255));
+        roundedPanel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 1, 1, 1));
         roundedPanel9.setBorderColor(new java.awt.Color(204, 204, 204));
+        roundedPanel9.setLayout(new java.awt.GridLayout(3, 1));
 
-        javax.swing.GroupLayout roundedPanel9Layout = new javax.swing.GroupLayout(roundedPanel9);
-        roundedPanel9.setLayout(roundedPanel9Layout);
-        roundedPanel9Layout.setHorizontalGroup(
-            roundedPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 132, Short.MAX_VALUE)
-        );
-        roundedPanel9Layout.setVerticalGroup(
-            roundedPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 90, Short.MAX_VALUE)
-        );
+        jLabel15.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel15.setText("Total Pemasukan");
+        jLabel15.setMaximumSize(new java.awt.Dimension(220, 36));
+        jLabel15.setMinimumSize(new java.awt.Dimension(120, 28));
+        jLabel15.setName(""); // NOI18N
+        jLabel15.setPreferredSize(new java.awt.Dimension(160, 32));
+        roundedPanel9.add(jLabel15);
+
+        jLabel16.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel16.setText("Rp.1.000.000.000");
+        roundedPanel9.add(jLabel16);
+
+        jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel17.setText("100 Peserta");
+        roundedPanel9.add(jLabel17);
 
         panelAtas.add(roundedPanel9);
 
         jPanel7.add(panelAtas, java.awt.BorderLayout.PAGE_START);
 
+        jPanel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         jPanel8.setLayout(new java.awt.BorderLayout());
 
         roundedPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -207,10 +175,7 @@ public class Dashboard extends javax.swing.JPanel {
         jTable2.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
                 "No. Pendaftaran", "Nama Peserta", "Program", "Tgl. Daftar", "Status"
@@ -240,12 +205,16 @@ public class Dashboard extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane2;
@@ -253,7 +222,6 @@ public class Dashboard extends javax.swing.JPanel {
     private Components.RoundedPanel panelAtas;
     private Components.RoundedPanel roundedPanel1;
     private Components.RoundedPanel roundedPanel6;
-    private Components.RoundedPanel roundedPanel7;
     private Components.RoundedPanel roundedPanel8;
     private Components.RoundedPanel roundedPanel9;
     // End of variables declaration//GEN-END:variables

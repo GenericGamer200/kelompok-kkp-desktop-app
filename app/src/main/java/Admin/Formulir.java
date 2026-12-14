@@ -20,6 +20,7 @@ public class Formulir extends javax.swing.JDialog {
         setResizable(false);
         perbaruiStatusFieldPendaftaran();
         keTabBerikutnya();
+        setLocationRelativeTo(null);
     setDefaultCloseOperation(DISPOSE_ON_CLOSE);
     if (jTabbedPane1 != null && jTabbedPane1.getTabCount() > 0) {
         jTabbedPane1.setSelectedIndex(0); // mulai dari tab Data Pribadi
@@ -88,10 +89,10 @@ public class Formulir extends javax.swing.JDialog {
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtNamaLengkap = new javax.swing.JTextField();
         jTextField2 = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        txtNik = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -202,7 +203,7 @@ public class Formulir extends javax.swing.JDialog {
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jLabel68 = new javax.swing.JLabel();
-        jCombojenis1 = new javax.swing.JComboBox<>();
+        jComboProgram = new javax.swing.JComboBox<>();
         jPanel10 = new javax.swing.JPanel();
         jLabel18 = new javax.swing.JLabel();
         jButtonskbn = new javax.swing.JButton();
@@ -255,13 +256,13 @@ public class Formulir extends javax.swing.JDialog {
 
         jLabel2.setText("Nama Lengkap");
 
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        txtNamaLengkap.addActionListener(this::txtNamaLengkapActionPerformed);
 
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
 
         jLabel3.setText("No.Telp");
 
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
+        txtNik.addActionListener(this::txtNikActionPerformed);
 
         jLabel4.setText("NIK");
 
@@ -330,9 +331,9 @@ public class Formulir extends javax.swing.JDialog {
                     .addComponent(jLabel4)
                     .addComponent(jLabel3)
                     .addComponent(jLabel5)
-                    .addComponent(jTextField1)
+                    .addComponent(txtNamaLengkap)
                     .addComponent(jTextField2)
-                    .addComponent(jTextField3)
+                    .addComponent(txtNik)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE))
                 .addGap(131, 131, 131)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -363,7 +364,7 @@ public class Formulir extends javax.swing.JDialog {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtNamaLengkap, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jLabel3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -371,7 +372,7 @@ public class Formulir extends javax.swing.JDialog {
                         .addGap(18, 18, 18)
                         .addComponent(jLabel4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtNik, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel6)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -908,8 +909,8 @@ public class Formulir extends javax.swing.JDialog {
 
         jLabel68.setText("Program");
 
-        jCombojenis1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ginou Jisshu", "SSW", "Les Bahasa Jepang" }));
-        jCombojenis1.addActionListener(this::jCombojenis1ActionPerformed);
+        jComboProgram.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ginou Jisshu", "SSW", "Les Bahasa Jepang" }));
+        jComboProgram.addActionListener(this::jComboProgramActionPerformed);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -922,7 +923,7 @@ public class Formulir extends javax.swing.JDialog {
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel68)
-                            .addComponent(jCombojenis1, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jComboProgram, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1023,7 +1024,7 @@ public class Formulir extends javax.swing.JDialog {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel68)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jCombojenis1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jComboProgram, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 567, Short.MAX_VALUE)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -1068,7 +1069,7 @@ public class Formulir extends javax.swing.JDialog {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(204, 204, 204)));
 
-        jButton7.setText("Next");
+        jButton7.setText("Simpan");
         jButton7.addActionListener(this::jButton7ActionPerformed);
 
         jButton8.setText("Save Draft");
@@ -1163,17 +1164,17 @@ public class Formulir extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtNamaLengkapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaLengkapActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtNamaLengkapActionPerformed
 
     private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField2ActionPerformed
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void txtNikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNikActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_txtNikActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
         // TODO add your handling code here:
@@ -1291,9 +1292,9 @@ public class Formulir extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
-    private void jCombojenis1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCombojenis1ActionPerformed
+    private void jComboProgramActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboProgramActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jCombojenis1ActionPerformed
+    }//GEN-LAST:event_jComboProgramActionPerformed
 
     private void jButtonskbnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonskbnActionPerformed
         javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
@@ -1440,7 +1441,7 @@ public class Formulir extends javax.swing.JDialog {
     }//GEN-LAST:event_jButtonaktaActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-        keTabBerikutnya();
+        
     }//GEN-LAST:event_jButton7ActionPerformed
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
@@ -1518,8 +1519,8 @@ public class Formulir extends javax.swing.JDialog {
     private javax.swing.JComboBox<String> jComboBox16;
     private javax.swing.JComboBox<String> jComboBox17;
     private javax.swing.JComboBox<String> jComboBox18;
+    private javax.swing.JComboBox<String> jComboProgram;
     private javax.swing.JComboBox<String> jCombojenis;
-    private javax.swing.JComboBox<String> jCombojenis1;
     private com.toedter.calendar.JDateChooser jDateChooser1;
     private com.toedter.calendar.JDateChooser jDateChooser6;
     private com.toedter.calendar.JDateChooser jDateChooser7;
@@ -1602,14 +1603,12 @@ public class Formulir extends javax.swing.JDialog {
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTextArea jTextArea2;
     private javax.swing.JTextArea jTextArea3;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField10;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField26;
     private javax.swing.JTextField jTextField27;
     private javax.swing.JTextField jTextField28;
     private javax.swing.JTextField jTextField29;
-    private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField30;
     private javax.swing.JTextField jTextField31;
     private javax.swing.JTextField jTextField32;
@@ -1623,5 +1622,7 @@ public class Formulir extends javax.swing.JDialog {
     private javax.swing.JTextField jTextField9;
     private javax.swing.JComboBox<String> jcombotingkatp;
     private javax.swing.JTextField jtextnamalpk;
+    private javax.swing.JTextField txtNamaLengkap;
+    private javax.swing.JTextField txtNik;
     // End of variables declaration//GEN-END:variables
 }
