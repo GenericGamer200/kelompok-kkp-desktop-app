@@ -13,13 +13,101 @@ public class Pembayaran extends javax.swing.JPanel {
     /**
      * Creates new form NewJPanel
      */
+// GANTI DENGAN KODE BARU INI:
+    private final Controller.SiswaController ctrl = new Controller.SiswaController();
+
     public Pembayaran() {
         initComponents();
         pasangGambar();
         jTextField1.putClientProperty(
-        com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
-        "Cari nama, No.Pendaftaran"
-);
+            com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
+            "Cari nama, No.Pendaftaran"
+        );
+
+        // Live search saat mengetik
+        jTextField1.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+        });
+
+        // Filter program & status
+        jComboBox1.addActionListener(e -> muatDataTabel());
+        jComboBox2.addActionListener(e -> muatDataTabel());
+
+        // Tombol Edit (jButton1) & Delete (jButton3)
+        jButton1.addActionListener(e -> editPembayaranTerpilih());
+        jButton3.addActionListener(e -> hapusPembayaranTerpilih());
+
+        // Tampilkan data saat pertama dibuka
+        muatDataTabel();
+    }
+    
+    public void muatDataTabel() {
+        String keyword = jTextField1.getText();
+        String program = jComboBox1.getSelectedItem() != null
+                ? jComboBox1.getSelectedItem().toString() : "Semua Program";
+        String status = jComboBox2.getSelectedItem() != null
+                ? jComboBox2.getSelectedItem().toString() : "Semua Status Pembayaran";
+
+        jTable1.setModel(ctrl.getTabelPembayaran(keyword, program, status));
+
+        java.util.Map<String, String> stats = ctrl.getStatistikPembayaran();
+        jLabel13.setText(stats.get("total_tagihan"));
+        jLabel12.setText(stats.get("peserta_tagihan"));
+        jLabel15.setText(stats.get("total_lunas"));
+        jLabel16.setText(stats.get("peserta_lunas"));
+        jLabel18.setText(stats.get("total_belum_lunas"));
+        jLabel19.setText(stats.get("peserta_belum_lunas"));
+    }
+
+    private void editPembayaranTerpilih() {
+        int baris = jTable1.getSelectedRow();
+        if (baris == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih baris peserta pada tabel pembayaran terlebih dahulu!",
+                    "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String idPendaftaran = jTable1.getValueAt(baris, 0).toString();
+        java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
+        java.awt.Frame frameOwner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
+
+        Form_Pembayaran dialog = new Form_Pembayaran(frameOwner, true, idPendaftaran);
+        dialog.setLocationRelativeTo(win);
+        dialog.setVisible(true);
+        muatDataTabel();
+    }
+    
+    private void hapusPembayaranTerpilih() {
+        int baris = jTable1.getSelectedRow();
+        if (baris == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih baris peserta yang riwayat pembayarannya ingin dihapus!",
+                    "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String idReg = jTable1.getValueAt(baris, 0).toString();
+        String nama = jTable1.getValueAt(baris, 1).toString();
+        String statusBayar = jTable1.getValueAt(baris, 6).toString();
+
+        if ("Belum Bayar".equalsIgnoreCase(statusBayar)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Peserta ini belum memiliki riwayat pembayaran.",
+                    "Info", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        int konfirmasi = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Hapus semua riwayat pembayaran milik " + idReg + " - " + nama + "?",
+                "Konfirmasi Hapus", javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (konfirmasi == javax.swing.JOptionPane.YES_OPTION && ctrl.hapusSemuaPembayaranSiswa(idReg)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Riwayat pembayaran berhasil dihapus.");
+            muatDataTabel();
+        }
     }
     
     private void pasangGambar() {
@@ -30,7 +118,9 @@ public class Pembayaran extends javax.swing.JPanel {
         jLabel17.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/alert-svgrepo-com.svg", 25, 25));
         jLabel17.setIconTextGap(6);
     }
-
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -262,6 +352,7 @@ public class Pembayaran extends javax.swing.JPanel {
         Form_Pembayaran dialog = new Form_Pembayaran(frameOwner, true);
         dialog.setLocationRelativeTo(null); // ganti jadi dialog.setLocationRelativeTo(win); jika ingin di tengah window Main
         dialog.setVisible(true);
+        muatDataTabel();
     }//GEN-LAST:event_jButton2ActionPerformed
 
 

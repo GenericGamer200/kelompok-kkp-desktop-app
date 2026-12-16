@@ -14,6 +14,8 @@ public class Pendaftaran extends javax.swing.JPanel {
 
     public Pendaftaran() {
         initComponents();
+        jButton1.addActionListener(e -> editPesertaTerpilih());
+        jButton3.addActionListener(e -> hapusPesertaTerpilih());
         pasangGambar();
         jTextField1.putClientProperty(
             com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
@@ -29,7 +31,43 @@ public class Pendaftaran extends javax.swing.JPanel {
 
         muatDataTabel();
     }
+    
+    private void editPesertaTerpilih() {
+        int baris = jTable1.getSelectedRow();
+        if (baris == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Pilih peserta yang akan diedit!");
+            return;
+        }
+        String idReg = jTable1.getValueAt(baris, 0).toString();
+        Model.Siswa s = ctrl.getSiswaById(idReg);
+        if (s != null) {
+            java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
+            java.awt.Frame owner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
+            Formulir dialog = new Formulir(owner, true, s);
+            dialog.setLocationRelativeTo(win);
+            dialog.setVisible(true);
+            muatDataTabel();
+        }
+    }
 
+    private void hapusPesertaTerpilih() {
+        int baris = jTable1.getSelectedRow();
+        if (baris == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Pilih peserta yang akan dihapus!");
+            return;
+        }
+        String idReg = jTable1.getValueAt(baris, 0).toString();
+        String nama = jTable1.getValueAt(baris, 1).toString();
+
+        int konfirmasi = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Hapus pendaftaran " + idReg + " - " + nama + " beserta berkas & pembayarannya?",
+                "Konfirmasi Hapus", javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (konfirmasi == javax.swing.JOptionPane.YES_OPTION && ctrl.hapusPendaftaran(idReg)) {
+            muatDataTabel();
+        }
+    }
+    
     public void muatDataTabel() {
         String keyword = jTextField1.getText();
         String program = jComboBox1.getSelectedItem() != null

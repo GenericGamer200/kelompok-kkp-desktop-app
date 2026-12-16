@@ -15,9 +15,249 @@ public class Form_Pembayaran extends javax.swing.JDialog {
     /**
      * Creates new form Form_Pembayaran
      */
+    private final Controller.SiswaController ctrl = new Controller.SiswaController();
+    private String idPendaftaranEdit = null;
+
+    // Constructor 1: Mode Tambah / Cicilan Baru
     public Form_Pembayaran(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        inisialisasiForm();
+    }
+
+    // Constructor 2: Mode Edit Pembayaran Peserta (3 Parameter)
+    public Form_Pembayaran(java.awt.Frame parent, boolean modal, String idPendaftaranEdit) {
+        this(parent, modal);
+        this.idPendaftaranEdit = idPendaftaranEdit;
+        if (idPendaftaranEdit != null) {
+            jLabel1.setText("EDIT DATA PEMBAYARAN");
+            jButton1.setText("Update Pembayaran");
+            pilihPesertaDiDropdown(idPendaftaranEdit);
+            jComboBox1.setEnabled(false);
+            muatDataEditPeserta(idPendaftaranEdit);
+        }
+    }
+
+    private void inisialisasiForm() {
+        setResizable(false);
+        jDateChooser1.setDate(new java.util.Date());
+        jRadioButton1.setSelected(true);
+        jTextField1.putClientProperty(
+            com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
+            "Contoh: BCA - Ref 882910 / Angsuran tahap 1"
+        );
+
+        jComboBox1.removeAllItems();
+        jComboBox1.addItem("-- Pilih Peserta --");
+        for (String item : ctrl.getDaftarPesertaDropdown()) {
+            jComboBox1.addItem(item);
+        }
+
+        jComboBox1.addActionListener(e -> {
+            if (idPendaftaranEdit == null) {
+                muatStatusKomponenCicilan();
+            }
+        });
+
+        javax.swing.JCheckBox[] semuaKomponen = {
+            jCheckBox1, jCheckBox4, jCheckBox5, jCheckBox7, jCheckBox6, jCheckBox8, jCheckBox9
+        };
+        for (javax.swing.JCheckBox cb : semuaKomponen) {
+            cb.addActionListener(e -> perbaruiLabelTombolSimpan());
+        }
+
+        jButton1.addActionListener(e -> simpanAtauUpdateTransaksi());
+        jButton2.addActionListener(e -> dispose());
+
+        perbaruiLabelTombolSimpan();
+    }
+
+    private void pilihPesertaDiDropdown(String idPendaftaran) {
+        for (int i = 0; i < jComboBox1.getItemCount(); i++) {
+            String item = jComboBox1.getItemAt(i);
+            if (item != null && item.startsWith(idPendaftaran + " - ")) {
+                jComboBox1.setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+
+    private void resetSemuaCheckbox(boolean enabled) {
+        javax.swing.JCheckBox[] semua = {
+            jCheckBox1, jCheckBox4, jCheckBox5, jCheckBox7, jCheckBox6, jCheckBox8, jCheckBox9
+        };
+        for (javax.swing.JCheckBox cb : semua) {
+            cb.setSelected(false);
+            cb.setEnabled(enabled);
+        }
+    }
+
+    private void muatStatusKomponenCicilan() {
+        resetSemuaCheckbox(true);
+        if (jComboBox1.getSelectedIndex() <= 0 || jComboBox1.getSelectedItem() == null) {
+            perbaruiLabelTombolSimpan();
+            return;
+        }
+
+        String idReg = jComboBox1.getSelectedItem().toString().split(" - ")[0].trim();
+        String sudahBayar = ctrl.getKomponenTerbayarSiswa(idReg);
+
+        tandaiCheckboxDariRiwayat(sudahBayar, true);
+        perbaruiLabelTombolSimpan();
+    }
+
+    private void muatDataEditPeserta(String idReg) {
+        resetSemuaCheckbox(true);
+        String sudahBayar = ctrl.getKomponenTerbayarSiswa(idReg);
+        tandaiCheckboxDariRiwayat(sudahBayar, false);
+
+        java.util.Map<String, String> terakhir = ctrl.getPembayaranTerakhirSiswa(idReg);
+        if (!terakhir.isEmpty()) {
+            String tgl = terakhir.get("tanggal_bayar");
+            if (tgl != null && !tgl.isEmpty()) {
+                try {
+                    jDateChooser1.setDate(new java.text.SimpleDateFormat("yyyy-MM-dd").parse(tgl));
+                } catch (java.text.ParseException ignored) {}
+            }
+            String metode = terakhir.get("metode_pembayaran");
+            if ("Transfer Bank".equalsIgnoreCase(metode)) {
+                jRadioButton2.setSelected(true);
+            } else {
+                jRadioButton1.setSelected(true);
+            }
+            jTextField1.setText(terakhir.getOrDefault("catatan", ""));
+        }
+        perbaruiLabelTombolSimpan();
+    }
+
+    private void tandaiCheckboxDariRiwayat(String sudahBayar, boolean kunciYangSudahBayar) {
+        if (sudahBayar == null || sudahBayar.isEmpty()) return;
+
+        if (sudahBayar.contains("Pendaftaran & Daftar Ulang")) {
+            jCheckBox1.setSelected(true);
+            if (kunciYangSudahBayar) jCheckBox1.setEnabled(false);
+        }
+        if (sudahBayar.contains("Pelatihan Bln-2")) {
+            jCheckBox4.setSelected(true);
+            if (kunciYangSudahBayar) jCheckBox4.setEnabled(false);
+        }
+        if (sudahBayar.contains("Pelatihan Bln-3")) {
+            jCheckBox5.setSelected(true);
+            if (kunciYangSudahBayar) jCheckBox5.setEnabled(false);
+        }
+        if (sudahBayar.contains("Pelatihan Bln-4")) {
+            jCheckBox7.setSelected(true);
+            if (kunciYangSudahBayar) jCheckBox7.setEnabled(false);
+        }
+        if (sudahBayar.contains("Pelatihan Bln-5")) {
+            jCheckBox6.setSelected(true);
+            if (kunciYangSudahBayar) jCheckBox6.setEnabled(false);
+        }
+        if (sudahBayar.contains("Pelatihan Bln-6")) {
+            jCheckBox8.setSelected(true);
+            if (kunciYangSudahBayar) jCheckBox8.setEnabled(false);
+        }
+        if (sudahBayar.contains("Pemantapan, Penjurusan & Pemberangkatan")) {
+            jCheckBox9.setSelected(true);
+            if (kunciYangSudahBayar) jCheckBox9.setEnabled(false);
+        }
+    }
+
+    private boolean isDipilihUntukDisimpan(javax.swing.JCheckBox cb) {
+        return (idPendaftaranEdit != null) ? cb.isSelected() : (cb.isSelected() && cb.isEnabled());
+    }
+
+    private long hitungTotalNominal() {
+        long total = 0;
+        if (isDipilihUntukDisimpan(jCheckBox1)) total += 2_500_000L;
+        if (isDipilihUntukDisimpan(jCheckBox4)) total += 1_600_000L;
+        if (isDipilihUntukDisimpan(jCheckBox5)) total += 1_600_000L;
+        if (isDipilihUntukDisimpan(jCheckBox7)) total += 1_600_000L;
+        if (isDipilihUntukDisimpan(jCheckBox6)) total += 1_600_000L;
+        if (isDipilihUntukDisimpan(jCheckBox8)) total += 1_600_000L;
+        if (isDipilihUntukDisimpan(jCheckBox9)) total += 35_000_000L;
+        return total;
+    }
+
+    private void perbaruiLabelTombolSimpan() {
+        long total = hitungTotalNominal();
+        String prefix = (idPendaftaranEdit != null) ? "Update" : "Simpan";
+        if (total > 0) {
+            jButton1.setText(prefix + " (" + ctrl.formatRupiah(total) + ")");
+        } else {
+            jButton1.setText(idPendaftaranEdit != null ? "Update Pembayaran" : "Simpan Pembayaran");
+        }
+    }
+
+    private String getDaftarKomponenTerpilih() {
+        java.util.List<String> list = new java.util.ArrayList<>();
+        if (isDipilihUntukDisimpan(jCheckBox1)) list.add("Pendaftaran & Daftar Ulang");
+        if (isDipilihUntukDisimpan(jCheckBox4)) list.add("Pelatihan Bln-2");
+        if (isDipilihUntukDisimpan(jCheckBox5)) list.add("Pelatihan Bln-3");
+        if (isDipilihUntukDisimpan(jCheckBox7)) list.add("Pelatihan Bln-4");
+        if (isDipilihUntukDisimpan(jCheckBox6)) list.add("Pelatihan Bln-5");
+        if (isDipilihUntukDisimpan(jCheckBox8)) list.add("Pelatihan Bln-6");
+        if (isDipilihUntukDisimpan(jCheckBox9)) list.add("Pemantapan, Penjurusan & Pemberangkatan");
+        return String.join(", ", list);
+    }
+
+    private void simpanAtauUpdateTransaksi() {
+        boolean modeEdit = (idPendaftaranEdit != null);
+
+        if (!modeEdit && (jComboBox1.getSelectedIndex() <= 0 || jComboBox1.getSelectedItem() == null)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih peserta terlebih dahulu!",
+                    "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        long totalNominal = hitungTotalNominal();
+        if (!modeEdit && totalNominal <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih minimal satu komponen pembayaran baru (atau peserta sudah lunas semua komponen)!",
+                    "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (modeEdit && totalNominal == 0) {
+            int yakin = javax.swing.JOptionPane.showConfirmDialog(this,
+                    "Tidak ada komponen yang dicentang. Data pembayaran peserta ini akan direset menjadi Belum Bayar. Lanjutkan?",
+                    "Konfirmasi Reset Pembayaran", javax.swing.JOptionPane.YES_NO_OPTION);
+            if (yakin != javax.swing.JOptionPane.YES_OPTION) return;
+        }
+
+        String tanggalBayar = ctrl.formatTanggal(jDateChooser1);
+        if (tanggalBayar.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Tanggal transaksi wajib diisi!",
+                    "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String pilihanPeserta = jComboBox1.getSelectedItem().toString();
+        String idPendaftaran = modeEdit ? idPendaftaranEdit : pilihanPeserta.split(" - ")[0].trim();
+
+        String metode = jRadioButton2.isSelected() ? "Transfer Bank" : "Tunai / Cash";
+        String komponen = getDaftarKomponenTerpilih();
+        String catatan = jTextField1.getText().trim();
+        String keteranganLengkap = catatan.isEmpty() ? komponen : komponen + " | Catatan: " + catatan;
+
+        boolean sukses = modeEdit
+                ? ctrl.updatePembayaranSiswa(idPendaftaran, tanggalBayar, totalNominal, metode, keteranganLengkap)
+                : ctrl.simpanPembayaran(idPendaftaran, tanggalBayar, totalNominal, metode, keteranganLengkap);
+
+        if (sukses) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    (modeEdit ? "Data pembayaran berhasil diperbarui!\n" : "Cicilan/pembayaran berhasil dicatat!\n")
+                    + "Peserta: " + pilihanPeserta + "\n"
+                    + "Nominal: " + ctrl.formatRupiah(totalNominal),
+                    "Sukses", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            dispose();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Gagal menyimpan data pembayaran ke database.",
+                    "Error Database", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     /**
