@@ -4,6 +4,17 @@
  */
 package Admin;
 
+import Controller.SiswaController;
+import Model.Siswa;
+import java.awt.Color;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 /**
  *
  * @author Ahmad Faisal
@@ -11,67 +22,221 @@ package Admin;
 public class Formulir extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Formulir.class.getName());
-
+    private final SiswaController ctrl = new SiswaController();
+    private File fileSkbn, fileSks, fileKtp, fileIjazah, fileKk, fileAkta;
    
     public Formulir(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
-        initComponents();
+        initComponents();       
+        inisialisasiGroupRadio();
         pasangLogoHeader();
         setResizable(false);
         perbaruiStatusFieldPendaftaran();
-        keTabBerikutnya();
         setLocationRelativeTo(null);
-    setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-    if (jTabbedPane1 != null && jTabbedPane1.getTabCount() > 0) {
-        jTabbedPane1.setSelectedIndex(0); // mulai dari tab Data Pribadi
-    }
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        
+        if (jTabbedPane1 != null && jTabbedPane1.getTabCount() > 0) {
+            jTabbedPane1.setSelectedIndex(0);
+        }
         
         jScrollPane3.getVerticalScrollBar().setUnitIncrement(16);
         jScrollPane3.getHorizontalScrollBar().setUnitIncrement(16);
-}
-    private void keTabBerikutnya() {
-    int indexSekarang = jTabbedPane1.getSelectedIndex();
-    int jumlahTab = jTabbedPane1.getTabCount();
-    if (indexSekarang >= 0 && indexSekarang < jumlahTab - 1) {
-        jTabbedPane1.setSelectedIndex(indexSekarang + 1);
     }
-}
-    
-    private void perbaruiStatusFieldPendaftaran() {
-    Object terpilih = jCombojenis.getSelectedItem();
-    boolean adalahPesertaBaru = terpilih != null
-            && terpilih.toString().equalsIgnoreCase("Peserta didik baru");
 
-    boolean aktifkanFieldLama = !adalahPesertaBaru;
+    private void inisialisasiGroupRadio() {
+        buttonGroup1.add(jRadioButton1); // Reguler
+        buttonGroup1.add(jRadioButton2); // Ekstensi
 
-    jtextnamalpk.setEnabled(aktifkanFieldLama);
-    jcombotingkatp.setEnabled(aktifkanFieldLama);
+        buttonGroup2.add(jRadioButton3); // S
+        buttonGroup2.add(jRadioButton4); // M
+        buttonGroup2.add(jRadioButton5); // L
+        buttonGroup2.add(jRadioButton6); // XL
+        buttonGroup2.add(jRadioButton8); // XXL
+        buttonGroup2.add(jRadioButton7); // XXXL
+    }
 
-    if (adalahPesertaBaru) {
-        jtextnamalpk.setText("");
-        // jika Tingkat Pendidikan pakai JComboBox, bisa reset ke index 0 atau null
-        if (jcombotingkatp.getItemCount() > 0) {
-            jcombotingkatp.setSelectedIndex(0);
+    private void keTabBerikutnya() {
+        int indexSekarang = jTabbedPane1.getSelectedIndex();
+        int jumlahTab = jTabbedPane1.getTabCount();
+        if (indexSekarang >= 0 && indexSekarang < jumlahTab - 1) {
+            jTabbedPane1.setSelectedIndex(indexSekarang + 1);
         }
     }
-   }
+    
+    private void perbaruiStatusFieldPendaftaran() {
+        Object terpilih = jCombojenis.getSelectedItem();
+        boolean adalahPesertaBaru = terpilih != null
+                && terpilih.toString().equalsIgnoreCase("Peserta didik baru");
+
+        boolean aktifkanFieldLama = !adalahPesertaBaru;
+
+        jtextnamalpk.setEnabled(aktifkanFieldLama);
+        jcombotingkatp.setEnabled(aktifkanFieldLama);
+
+        if (adalahPesertaBaru) {
+            jtextnamalpk.setText("");
+            if (jcombotingkatp.getItemCount() > 0) {
+                jcombotingkatp.setSelectedIndex(0);
+            }
+        }
+    }
+
     private void pasangLogoHeader() {
-    java.net.URL url = getClass().getResource("/Assets/logo.jpg");
-    if (url != null) {
-        javax.swing.ImageIcon icon = new javax.swing.ImageIcon(url);
-        int ukuranLogo = 130; // sesuaikan tinggi header biru
-        java.awt.Image scaled = icon.getImage().getScaledInstance(
-                ukuranLogo, ukuranLogo, java.awt.Image.SCALE_SMOOTH);
-        jLabel1.setIcon(new javax.swing.ImageIcon(scaled));
-        jLabel1.setIconTextGap(14);
+        java.net.URL url = getClass().getResource("/Assets/Logo.jpg");
+        if (url != null) {
+            javax.swing.ImageIcon icon = new javax.swing.ImageIcon(url);
+            int ukuranLogo = 130;
+            java.awt.Image scaled = icon.getImage().getScaledInstance(
+                    ukuranLogo, ukuranLogo, java.awt.Image.SCALE_SMOOTH);
+            jLabel1.setIcon(new javax.swing.ImageIcon(scaled));
+            jLabel1.setIconTextGap(14);
+        }
         jButtonskbn.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/basil--upload-solid.svg", 20, 20));
         jButtonsks.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/basil--upload-solid.svg", 20, 20));
         jButtonktp.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/basil--upload-solid.svg", 20, 20));
         jButtonkk.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/basil--upload-solid.svg", 20, 20));
         jButtonakta.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/basil--upload-solid.svg", 20, 20));
         jButtonijazah.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/basil--upload-solid.svg", 20, 20));
-        
-    }}  
+    }
+
+    private File pilihBerkas(String judulDialog, JButton tombolTarget) {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle(judulDialog);
+        chooser.setFileFilter(new FileNameExtensionFilter(
+                "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
+
+        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            File file = chooser.getSelectedFile();
+            String nama = file.getName().toLowerCase();
+            boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
+                    || nama.endsWith(".png") || nama.endsWith(".pdf");
+
+            if (!ekstensiValid) {
+                JOptionPane.showMessageDialog(this,
+                        "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
+                return null;
+            }
+
+            tombolTarget.setForeground(new Color(34, 139, 34));
+            tombolTarget.setText("File terpilih: " + file.getName());
+            return file;
+        }
+        return null;
+    }
+
+    private String getPaketPembelajaran() {
+        if (jRadioButton1.isSelected()) return "Reguler";
+        if (jRadioButton2.isSelected()) return "Ekstensi";
+        return "";
+    }
+
+    private String getUkuranBaju() {
+        if (jRadioButton3.isSelected()) return "S";
+        if (jRadioButton4.isSelected()) return "M";
+        if (jRadioButton5.isSelected()) return "L";
+        if (jRadioButton6.isSelected()) return "XL";
+        if (jRadioButton8.isSelected()) return "XXL";
+        if (jRadioButton7.isSelected()) return "XXXL";
+        return "";
+    }
+
+    private String getDaftarFasilitas() {
+        List<String> list = new ArrayList<>();
+        if (jCheckBox1.isSelected()) list.add("ATK");
+        if (jCheckBox5.isSelected()) list.add("KTA");
+        if (jCheckBox2.isSelected()) list.add("Modul");
+        if (jCheckBox6.isSelected()) list.add("Seragam");
+        if (jCheckBox4.isSelected()) list.add("Residensial");
+        return String.join(", ", list);
+    }
+
+    private void simpanDataPendaftaran() {
+        String nama = txtNamaLengkap.getText().trim();
+        String nik = txtNik.getText().trim();
+
+        if (nama.isEmpty() || nik.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Nama Lengkap dan NIK pada tab Data Pribadi wajib diisi!",
+                    "Validasi Gagal", JOptionPane.WARNING_MESSAGE);
+            jTabbedPane1.setSelectedIndex(0);
+            return;
+        }
+
+        String idReg = ctrl.generateIdPendaftaran();
+        Siswa s = new Siswa();
+        s.setIdPendaftaran(idReg);
+
+        // Tab 1: Data Pribadi
+        s.setNamaLengkap(nama);
+        s.setNoTelp(jTextField2.getText().trim());
+        s.setNik(nik);
+        s.setAlamat(jTextArea2.getText().trim());
+        s.setTempatLahir(jTextField4.getText().trim());
+        s.setTanggalLahir(ctrl.formatTanggal(jDateChooser1));
+        s.setNoKk(jTextField6.getText().trim());
+        s.setJenisKelamin(jComboBox1.getSelectedItem().toString());
+        s.setAgama(jComboBox18.getSelectedItem().toString());
+
+        // Tab 2: Riwayat Pendidikan
+        s.setNamaSekolah(jTextField5.getText().trim());
+        s.setJenjangPendidikan(jComboBox16.getSelectedItem().toString());
+        s.setJurusan(jComboBox17.getSelectedItem().toString());
+        s.setNoIjazah(jTextField7.getText().trim());
+        s.setNisn(jTextField10.getText().trim());
+        s.setTanggalIjazah(ctrl.formatTanggal(jDateChooser8));
+        s.setTahunLulus(jTextField9.getText().trim());
+        s.setAlamatSekolah(jTextArea3.getText().trim());
+
+        // Tab 3: Data Orang Tua/Wali - Ibu
+        s.setNamaIbu(jTextField26.getText().trim());
+        s.setTelpIbu(jTextField27.getText().trim());
+        s.setEmailIbu(jTextField28.getText().trim());
+        s.setAlamatIbu(jTextField29.getText().trim());
+        s.setStatusIbu(jComboBox10.getSelectedItem().toString());
+        s.setTglLahirIbu(ctrl.formatTanggal(jDateChooser6));
+        s.setKkIbu(jTextField30.getText().trim());
+        s.setPekerjaanIbu(jComboBox11.getSelectedItem().toString());
+        s.setPenghasilanIbu(jComboBox12.getSelectedItem().toString());
+
+        // Tab 3: Data Orang Tua/Wali - Ayah
+        s.setNamaAyah(jTextField31.getText().trim());
+        s.setTelpAyah(jTextField32.getText().trim());
+        s.setEmailAyah(jTextField33.getText().trim());
+        s.setAlamatAyah(jTextField34.getText().trim());
+        s.setStatusAyah(jComboBox13.getSelectedItem().toString());
+        s.setTglLahirAyah(ctrl.formatTanggal(jDateChooser7));
+        s.setKkAyah(jTextField35.getText().trim());
+        s.setPekerjaanAyah(jComboBox14.getSelectedItem().toString());
+        s.setPenghasilanAyah(jComboBox15.getSelectedItem().toString());
+
+        // Tab 4: Data Pendidikan (Program LPK)
+        s.setJenisPendaftaran(jCombojenis.getSelectedItem().toString());
+        s.setNamaLpkSebelumnya(jtextnamalpk.getText().trim());
+        s.setPendidikanSebelumnya(jcombotingkatp.getSelectedItem().toString());
+        s.setPaketPembelajaran(getPaketPembelajaran());
+        s.setProgram(jComboProgram.getSelectedItem().toString());
+        s.setUkuranBaju(getUkuranBaju());
+        s.setFasilitas(getDaftarFasilitas());
+
+        // Tab 5: Dokumen
+        s.setPathSkbn(ctrl.simpanFile(fileSkbn, idReg, "SKBN"));
+        s.setPathSks(ctrl.simpanFile(fileSks, idReg, "SKS"));
+        s.setPathKtp(ctrl.simpanFile(fileKtp, idReg, "KTP"));
+        s.setPathIjazah(ctrl.simpanFile(fileIjazah, idReg, "IJAZAH"));
+        s.setPathKk(ctrl.simpanFile(fileKk, idReg, "KK"));
+        s.setPathAkta(ctrl.simpanFile(fileAkta, idReg, "AKTA"));
+
+        if (ctrl.simpanPendaftaran(s)) {
+            JOptionPane.showMessageDialog(this,
+                    "Data Pendaftaran Berhasil Disimpan!\nID Pendaftaran: " + idReg,
+                    "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Gagal menyimpan data ke database. Pastikan NIK belum pernah didaftarkan.",
+                    "Error Database", JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -1441,7 +1606,7 @@ public class Formulir extends javax.swing.JDialog {
     }//GEN-LAST:event_jButtonaktaActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-        
+        simpanDataPendaftaran();
     }//GEN-LAST:event_jButton7ActionPerformed
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed

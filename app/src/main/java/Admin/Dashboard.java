@@ -4,6 +4,9 @@
  */
 package Admin;
 
+import Controller.SiswaController;
+import java.util.Map;
+
 /**
  *
  * @author Ahmad Faisal
@@ -15,7 +18,14 @@ public class Dashboard extends javax.swing.JPanel {
      */
     public Dashboard() {
         initComponents();
+        
+        SiswaController ctrl = new SiswaController();
+        Map<String, String> data = ctrl.getStatistikSiswa();
+        TotalPendaftar.setText(String.valueOf(data.get("total_pendaftar")));
+        TotalLulus.setText(String.valueOf(data.get("total_lulus")));
+        Pemasukan.setText(data.get("total_pemasukan"));
         pasangGambar();
+        
     }
     private void pasangGambar() {
     jLabel11.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/user-plus-svgrepo-com.svg", 35, 35));
@@ -24,7 +34,8 @@ public class Dashboard extends javax.swing.JPanel {
     jLabel12.setIconTextGap(6);
     jLabel15.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/profits-graph-svgrepo-com.svg", 35, 35));
     jLabel15.setIconTextGap(6);
- }
+    }
+    private final Controller.SiswaController ctrl = new Controller.SiswaController();
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -42,13 +53,13 @@ public class Dashboard extends javax.swing.JPanel {
         panelAtas = new Components.RoundedPanel();
         roundedPanel6 = new Components.RoundedPanel();
         jLabel11 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
+        TotalPendaftar = new javax.swing.JLabel();
         roundedPanel8 = new Components.RoundedPanel();
         jLabel12 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
+        TotalLulus = new javax.swing.JLabel();
         roundedPanel9 = new Components.RoundedPanel();
         jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
+        Pemasukan = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
         roundedPanel1 = new Components.RoundedPanel();
@@ -105,10 +116,9 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel11.setPreferredSize(new java.awt.Dimension(160, 32));
         roundedPanel6.add(jLabel11);
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel13.setText("200");
-        roundedPanel6.add(jLabel13);
+        TotalPendaftar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        TotalPendaftar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        roundedPanel6.add(TotalPendaftar);
 
         panelAtas.add(roundedPanel6);
 
@@ -126,10 +136,9 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel12.setPreferredSize(new java.awt.Dimension(160, 32));
         roundedPanel8.add(jLabel12);
 
-        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel14.setText("200");
-        roundedPanel8.add(jLabel14);
+        TotalLulus.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        TotalLulus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        roundedPanel8.add(TotalLulus);
 
         panelAtas.add(roundedPanel8);
 
@@ -147,10 +156,10 @@ public class Dashboard extends javax.swing.JPanel {
         jLabel15.setPreferredSize(new java.awt.Dimension(160, 32));
         roundedPanel9.add(jLabel15);
 
-        jLabel16.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel16.setText("Rp.1.000.000.000");
-        roundedPanel9.add(jLabel16);
+        Pemasukan.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Pemasukan.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        Pemasukan.setText("Rp.1.000.000.000");
+        roundedPanel9.add(Pemasukan);
 
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel17.setText("100 Peserta");
@@ -204,13 +213,13 @@ public class Dashboard extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel Pemasukan;
+    private javax.swing.JLabel TotalLulus;
+    private javax.swing.JLabel TotalPendaftar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;

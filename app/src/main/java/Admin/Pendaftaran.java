@@ -10,26 +10,49 @@ package Admin;
  */
 public class Pendaftaran extends javax.swing.JPanel {
 
-    /**
-     * Creates new form NewJPanel
-     */
+    private final Controller.SiswaController ctrl = new Controller.SiswaController();
+
     public Pendaftaran() {
         initComponents();
-        pasangGambar ();
-         jTextField1.putClientProperty(
-        com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
-        "Cari nama, No.Pendaftaran, NIK"
-);
+        pasangGambar();
+        jTextField1.putClientProperty(
+            com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
+            "Cari nama, No.Pendaftaran, NIK"
+        );
+
+        jTextField1.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+        });
+        jComboBox1.addActionListener(e -> muatDataTabel());
+
+        muatDataTabel();
     }
+
+    public void muatDataTabel() {
+        String keyword = jTextField1.getText();
+        String program = jComboBox1.getSelectedItem() != null
+                ? jComboBox1.getSelectedItem().toString() : "Semua Program";
+
+        jTable1.setModel(ctrl.getTabelPendaftaran(keyword, program));
+        perbaruiTotalPendaftar();
+    }
+
     private void perbaruiTotalPendaftar() {
-        // Sesuaikan 'jTable1' dengan nama variabel JTable Anda
         int jumlah = jTable1.getRowCount();
-        // Sesuaikan 'lblTotalPendaftar' dengan nama variabel JLabel angka (yang bertuliskan 200)
         jLabel3.setText(String.valueOf(jumlah));
+
+        int terverifikasi = 0;
+        for (int i = 0; i < jumlah; i++) {
+            Object status = jTable1.getValueAt(i, 4);
+            if (status != null && "Lengkap".equalsIgnoreCase(status.toString())) {
+                terverifikasi++;
+            }
+        }
+        jLabel7.setText(String.valueOf(terverifikasi));
     }
-    
-   
-    
+
     private void pasangGambar() {
         jLabel4.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/user-plus-svgrepo-com.svg", 35, 35));
         jLabel4.setIconTextGap(6);
@@ -298,11 +321,12 @@ public class Pendaftaran extends javax.swing.JPanel {
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-    java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
-    java.awt.Frame frameOwner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
-    Formulir dialog = new Formulir(frameOwner, true);
-    dialog.setLocationRelativeTo(null); // ganti jadi dialog.setLocationRelativeTo(win); jika ingin di tengah window Main
-    dialog.setVisible(true);
+        java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
+        java.awt.Frame frameOwner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
+        Formulir dialog = new Formulir(frameOwner, true);
+        dialog.setLocationRelativeTo(win);
+        dialog.setVisible(true);
+        muatDataTabel();
     
     }//GEN-LAST:event_jButton2ActionPerformed
 
