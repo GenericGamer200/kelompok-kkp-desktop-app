@@ -70,10 +70,11 @@ public class Pembayaran extends javax.swing.JPanel {
 
         setLayout(new java.awt.BorderLayout());
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(11, 111, 164));
         jPanel1.setPreferredSize(new java.awt.Dimension(534, 60));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Pembayaran Peserta");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -107,7 +108,7 @@ public class Pembayaran extends javax.swing.JPanel {
 
         jButton1.setText("Edit");
 
-        jButton2.setText("+ Tambah Peserta");
+        jButton2.setText("+ Catat Pembayaran");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setText("Delete");
@@ -258,7 +259,7 @@ public class Pembayaran extends javax.swing.JPanel {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
         java.awt.Frame frameOwner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
-        Formulir dialog = new Formulir(frameOwner, true);
+        Form_Pembayaran dialog = new Form_Pembayaran(frameOwner, true);
         dialog.setLocationRelativeTo(null); // ganti jadi dialog.setLocationRelativeTo(win); jika ingin di tengah window Main
         dialog.setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
