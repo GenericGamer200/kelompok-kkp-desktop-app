@@ -18,15 +18,20 @@ public class Dashboard extends javax.swing.JPanel {
      */
     public Dashboard() {
         initComponents();
-        
-        SiswaController ctrl = new SiswaController();
-        Map<String, String> data = ctrl.getStatistikSiswa();
-        TotalPendaftar.setText(String.valueOf(data.get("total_pendaftar")));
-        TotalLulus.setText(String.valueOf(data.get("total_lulus")));
-        Pemasukan.setText(data.get("total_pemasukan"));
         pasangGambar();
-        
+        muatDataDashboard(); 
     }
+    
+
+    public void muatDataDashboard() {
+        Map<String, String> data = ctrl.getStatistikSiswa();
+        TotalPendaftar.setText(data.get("total_pendaftar"));
+        TotalLulus.setText(data.get("total_lulus"));
+        Pemasukan.setText(data.get("total_pemasukan"));
+        jLabel17.setText(data.get("peserta_bayar"));
+        jTable2.setModel(ctrl.getTabelDashboard());
+    }
+    
     private void pasangGambar() {
     jLabel11.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/user-plus-svgrepo-com.svg", 35, 35));
     jLabel11.setIconTextGap(6);

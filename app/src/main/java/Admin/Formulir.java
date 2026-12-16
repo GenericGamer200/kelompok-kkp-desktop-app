@@ -24,7 +24,8 @@ public class Formulir extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Formulir.class.getName());
     private final SiswaController ctrl = new SiswaController();
     private File fileSkbn, fileSks, fileKtp, fileIjazah, fileKk, fileAkta;
-   
+    private Siswa dataEdit = null;
+    
     public Formulir(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();       
@@ -42,7 +43,125 @@ public class Formulir extends javax.swing.JDialog {
         jScrollPane3.getVerticalScrollBar().setUnitIncrement(16);
         jScrollPane3.getHorizontalScrollBar().setUnitIncrement(16);
     }
+    
+    public Formulir(java.awt.Frame parent, boolean modal, Siswa siswaEdit) {
+        this(parent, modal);
+        this.dataEdit = siswaEdit;
+        if (siswaEdit != null) {
+            jLabel1.setText("EDIT DATA PENDAFTARAN");
+            jButton7.setText("Update");
+            isiFormDariData(siswaEdit);
+        }
+    }
+    
+    private void setTanggalChooser(com.toedter.calendar.JDateChooser chooser, String tglStr) {
+        if (tglStr == null || tglStr.trim().isEmpty()) {
+            chooser.setDate(null);
+            return;
+        }
+        try {
+            chooser.setDate(new java.text.SimpleDateFormat("yyyy-MM-dd").parse(tglStr.trim()));
+        } catch (java.text.ParseException e) {
+            chooser.setDate(null);
+        }
+    }
 
+    private File muatFileLama(JButton tombol, String path) {
+        if (path != null && !path.trim().isEmpty()) {
+            File f = new File(path);
+            tombol.setForeground(new Color(34, 139, 34));
+            tombol.setText("File tersimpan: " + f.getName());
+            if (f.exists()) {
+                return f;
+            }
+        }
+        return null;
+    }
+
+    private void isiFormDariData(Siswa s) {
+        // Tab 1: Data Pribadi
+        txtNamaLengkap.setText(s.getNamaLengkap());
+        jTextField2.setText(s.getNoTelp());
+        txtNik.setText(s.getNik());
+        jTextArea2.setText(s.getAlamat());
+        jTextField4.setText(s.getTempatLahir());
+        setTanggalChooser(jDateChooser1, s.getTanggalLahir());
+        jTextField6.setText(s.getNoKk());
+        jComboBox1.setSelectedItem(s.getJenisKelamin());
+        jComboBox18.setSelectedItem(s.getAgama());
+
+        // Tab 2: Riwayat Pendidikan
+        jTextField5.setText(s.getNamaSekolah());
+        jComboBox16.setSelectedItem(s.getJenjangPendidikan());
+        jComboBox17.setSelectedItem(s.getJurusan());
+        jTextField7.setText(s.getNoIjazah());
+        jTextField10.setText(s.getNisn());
+        setTanggalChooser(jDateChooser8, s.getTanggalIjazah());
+        jTextField9.setText(s.getTahunLulus());
+        jTextArea3.setText(s.getAlamatSekolah());
+
+        // Tab 3: Ibu
+        jTextField26.setText(s.getNamaIbu());
+        jTextField27.setText(s.getTelpIbu());
+        jTextField28.setText(s.getEmailIbu());
+        jTextField29.setText(s.getAlamatIbu());
+        jComboBox10.setSelectedItem(s.getStatusIbu());
+        setTanggalChooser(jDateChooser6, s.getTglLahirIbu());
+        jTextField30.setText(s.getKkIbu());
+        jComboBox11.setSelectedItem(s.getPekerjaanIbu());
+        jComboBox12.setSelectedItem(s.getPenghasilanIbu());
+
+        // Tab 3: Ayah
+        jTextField31.setText(s.getNamaAyah());
+        jTextField32.setText(s.getTelpAyah());
+        jTextField33.setText(s.getEmailAyah());
+        jTextField34.setText(s.getAlamatAyah());
+        jComboBox13.setSelectedItem(s.getStatusAyah());
+        setTanggalChooser(jDateChooser7, s.getTglLahirAyah());
+        jTextField35.setText(s.getKkAyah());
+        jComboBox14.setSelectedItem(s.getPekerjaanAyah());
+        jComboBox15.setSelectedItem(s.getPenghasilanAyah());
+
+        // Tab 4: Pendidikan LPK
+        jCombojenis.setSelectedItem(s.getJenisPendaftaran());
+        perbaruiStatusFieldPendaftaran();
+        jtextnamalpk.setText(s.getNamaLpkSebelumnya());
+        jcombotingkatp.setSelectedItem(s.getPendidikanSebelumnya());
+
+        if ("Reguler".equalsIgnoreCase(s.getPaketPembelajaran())) {
+            jRadioButton1.setSelected(true);
+        } else if ("Ekstensi".equalsIgnoreCase(s.getPaketPembelajaran())) {
+            jRadioButton2.setSelected(true);
+        }
+
+        jComboProgram.setSelectedItem(s.getProgram());
+
+        String baju = s.getUkuranBaju() == null ? "" : s.getUkuranBaju();
+        switch (baju) {
+            case "S" -> jRadioButton3.setSelected(true);
+            case "M" -> jRadioButton4.setSelected(true);
+            case "L" -> jRadioButton5.setSelected(true);
+            case "XL" -> jRadioButton6.setSelected(true);
+            case "XXL" -> jRadioButton8.setSelected(true);
+            case "XXXL" -> jRadioButton7.setSelected(true);
+        }
+
+        String fas = s.getFasilitas() == null ? "" : s.getFasilitas();
+        jCheckBox1.setSelected(fas.contains("ATK"));
+        jCheckBox5.setSelected(fas.contains("KTA"));
+        jCheckBox2.setSelected(fas.contains("Modul"));
+        jCheckBox6.setSelected(fas.contains("Seragam"));
+        jCheckBox4.setSelected(fas.contains("Residensial"));
+
+        // Tab 5: Muat berkas lama ke variabel File & tampilan tombol
+        fileSkbn = muatFileLama(jButtonskbn, s.getPathSkbn());
+        fileSks = muatFileLama(jButtonsks, s.getPathSks());
+        fileKtp = muatFileLama(jButtonktp, s.getPathKtp());
+        fileIjazah = muatFileLama(jButtonijazah, s.getPathIjazah());
+        fileKk = muatFileLama(jButtonkk, s.getPathKk());
+        fileAkta = muatFileLama(jButtonakta, s.getPathAkta());
+    }
+    
     private void inisialisasiGroupRadio() {
         buttonGroup1.add(jRadioButton1); // Reguler
         buttonGroup1.add(jRadioButton2); // Ekstensi
@@ -162,8 +281,10 @@ public class Formulir extends javax.swing.JDialog {
             return;
         }
 
-        String idReg = ctrl.generateIdPendaftaran();
-        Siswa s = new Siswa();
+        // 1. Cek apakah sedang mode Edit atau Tambah Baru
+        boolean modeEdit = (dataEdit != null);
+        String idReg = modeEdit ? dataEdit.getIdPendaftaran() : ctrl.generateIdPendaftaran();
+        Siswa s = modeEdit ? dataEdit : new Siswa();
         s.setIdPendaftaran(idReg);
 
         // Tab 1: Data Pribadi
@@ -218,17 +339,19 @@ public class Formulir extends javax.swing.JDialog {
         s.setUkuranBaju(getUkuranBaju());
         s.setFasilitas(getDaftarFasilitas());
 
-        // Tab 5: Dokumen
-        s.setPathSkbn(ctrl.simpanFile(fileSkbn, idReg, "SKBN"));
-        s.setPathSks(ctrl.simpanFile(fileSks, idReg, "SKS"));
-        s.setPathKtp(ctrl.simpanFile(fileKtp, idReg, "KTP"));
-        s.setPathIjazah(ctrl.simpanFile(fileIjazah, idReg, "IJAZAH"));
-        s.setPathKk(ctrl.simpanFile(fileKk, idReg, "KK"));
-        s.setPathAkta(ctrl.simpanFile(fileAkta, idReg, "AKTA"));
+        // Tab 5: Dokumen (hanya timpa jika ada file baru yang dipilih)
+        if (fileSkbn != null) s.setPathSkbn(ctrl.simpanFile(fileSkbn, idReg, "SKBN"));
+        if (fileSks != null) s.setPathSks(ctrl.simpanFile(fileSks, idReg, "SKS"));
+        if (fileKtp != null) s.setPathKtp(ctrl.simpanFile(fileKtp, idReg, "KTP"));
+        if (fileIjazah != null) s.setPathIjazah(ctrl.simpanFile(fileIjazah, idReg, "IJAZAH"));
+        if (fileKk != null) s.setPathKk(ctrl.simpanFile(fileKk, idReg, "KK"));
+        if (fileAkta != null) s.setPathAkta(ctrl.simpanFile(fileAkta, idReg, "AKTA"));
 
-        if (ctrl.simpanPendaftaran(s)) {
+        // 2. Pilih query UPDATE jika modeEdit, atau INSERT jika tambah baru
+        boolean sukses = modeEdit ? ctrl.updatePendaftaran(s) : ctrl.simpanPendaftaran(s);
+        if (sukses) {
             JOptionPane.showMessageDialog(this,
-                    "Data Pendaftaran Berhasil Disimpan!\nID Pendaftaran: " + idReg,
+                    (modeEdit ? "Data Pendaftaran Berhasil Diperbarui!\nID: " : "Data Pendaftaran Berhasil Disimpan!\nID Pendaftaran: ") + idReg,
                     "Sukses", JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
         } else {
@@ -565,7 +688,7 @@ public class Formulir extends javax.swing.JDialog {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jComboBox18, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 563, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 497, Short.MAX_VALUE)
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -704,7 +827,7 @@ public class Formulir extends javax.swing.JDialog {
                 .addComponent(jLabel17)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 547, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 481, Short.MAX_VALUE)
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -962,7 +1085,7 @@ public class Formulir extends javax.swing.JDialog {
                         .addComponent(jLabel59)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jComboBox15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 215, Short.MAX_VALUE)
+                .addGap(0, 151, Short.MAX_VALUE)
                 .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
@@ -977,7 +1100,9 @@ public class Formulir extends javax.swing.JDialog {
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane3)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 978, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Data Orang Tua/Wali", jPanel5);
@@ -1192,7 +1317,7 @@ public class Formulir extends javax.swing.JDialog {
                 .addComponent(jLabel68)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jComboProgram, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 567, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 501, Short.MAX_VALUE)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -1320,7 +1445,7 @@ public class Formulir extends javax.swing.JDialog {
                         .addComponent(jLabel23)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButtonakta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 649, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 583, Short.MAX_VALUE)
                 .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -1464,147 +1589,33 @@ public class Formulir extends javax.swing.JDialog {
     }//GEN-LAST:event_jComboProgramActionPerformed
 
     private void jButtonskbnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonskbnActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setDialogTitle("Pilih File Surat Keterangan Bebas Narkoba");
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-        java.io.File file = chooser.getSelectedFile();
-        String nama = file.getName().toLowerCase();
-        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-        || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-        if (!ekstensiValid) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-            return;
-        }
-
-        // Contoh menampilkan file terpilih di bawah tombol
-        jButtonskbn.setForeground(new java.awt.Color(34, 139, 34));
-        jButtonskbn.setText("File terpilih: " + file.getName());
-        }
+        File f = pilihBerkas("Pilih File Surat Keterangan Bebas Narkoba", jButtonskbn);
+        if (f != null) fileSkbn = f;
     }//GEN-LAST:event_jButtonskbnActionPerformed
 
     private void jButtonsksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonsksActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setDialogTitle("Pilih File Surat Keterangan Sehat");
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-        java.io.File file = chooser.getSelectedFile();
-        String nama = file.getName().toLowerCase();
-        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-        || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-        if (!ekstensiValid) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-            return;
-        }
-
-        // Contoh menampilkan file terpilih di bawah tombol
-        jButtonsks.setForeground(new java.awt.Color(34, 139, 34));
-        jButtonsks.setText("File terpilih: " + file.getName());
-        }
+        File f = pilihBerkas("Pilih File Surat Keterangan Sehat", jButtonsks);
+        if (f != null) fileSks = f;
     }//GEN-LAST:event_jButtonsksActionPerformed
 
     private void jButtonktpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonktpActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setDialogTitle("Pilih File Kartu Tanda Penduduk");
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-        java.io.File file = chooser.getSelectedFile();
-        String nama = file.getName().toLowerCase();
-        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-        || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-        if (!ekstensiValid) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-            return;
-        }
-
-        // Contoh menampilkan file terpilih di bawah tombol
-        jButtonktp.setForeground(new java.awt.Color(34, 139, 34));
-        jButtonktp.setText("File terpilih: " + file.getName());
-        }
+        File f = pilihBerkas("Pilih File Kartu Tanda Penduduk", jButtonktp);
+        if (f != null) fileKtp = f;
     }//GEN-LAST:event_jButtonktpActionPerformed
 
     private void jButtonijazahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonijazahActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setDialogTitle("Pilih File Ijazah");
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-        java.io.File file = chooser.getSelectedFile();
-        String nama = file.getName().toLowerCase();
-        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-        || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-        if (!ekstensiValid) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-            return;
-        }
-
-        // Contoh menampilkan file terpilih di bawah tombol
-        jButtonijazah.setForeground(new java.awt.Color(34, 139, 34));
-        jButtonijazah.setText("File terpilih: " + file.getName());
-        }
+        File f = pilihBerkas("Pilih File Ijazah", jButtonijazah);
+        if (f != null) fileIjazah = f;
     }//GEN-LAST:event_jButtonijazahActionPerformed
 
     private void jButtonkkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonkkActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setDialogTitle("Pilih File Kartu Keluarga");
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-        java.io.File file = chooser.getSelectedFile();
-        String nama = file.getName().toLowerCase();
-        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-        || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-        if (!ekstensiValid) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-            return;
-        }
-
-        // Contoh menampilkan file terpilih di bawah tombol
-        jButtonkk.setForeground(new java.awt.Color(34, 139, 34));
-        jButtonkk.setText("File terpilih: " + file.getName());
-        }
+        File f = pilihBerkas("Pilih File Kartu Keluarga", jButtonkk);
+        if (f != null) fileKk = f;
     }//GEN-LAST:event_jButtonkkActionPerformed
 
     private void jButtonaktaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonaktaActionPerformed
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setDialogTitle("Pilih File Akta Kelahiran");
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-            "Berkas (JPG, JPEG, PNG, PDF)", "jpg", "jpeg", "png", "pdf"));
-
-    if (chooser.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-        java.io.File file = chooser.getSelectedFile();
-        String nama = file.getName().toLowerCase();
-        boolean ekstensiValid = nama.endsWith(".jpg") || nama.endsWith(".jpeg")
-        || nama.endsWith(".png") || nama.endsWith(".pdf");
-
-        if (!ekstensiValid) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                "Ekstensi berkas yang diperbolehkan: JPG, JPEG, PNG, PDF");
-            return;
-        }
-
-        // Contoh menampilkan file terpilih di bawah tombol
-        jButtonakta.setForeground(new java.awt.Color(34, 139, 34));
-        jButtonakta.setText("File terpilih: " + file.getName());
-        }
+        File f = pilihBerkas("Pilih File Akta Kelahiran", jButtonakta);
+        if (f != null) fileAkta = f;
     }//GEN-LAST:event_jButtonaktaActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
