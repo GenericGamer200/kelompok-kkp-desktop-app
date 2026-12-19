@@ -13,22 +13,104 @@ public class Seleksi extends javax.swing.JPanel {
     /**
      * Creates new form Seleksi
      */
+    private final Controller.SiswaController ctrl = new Controller.SiswaController();
+
     public Seleksi() {
         initComponents();
         pasangGambar();
         jTextField1.putClientProperty(
-        com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
-        "Cari nama, No.Pendaftaran");
+                com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
+                "Cari nama, No.Pendaftaran"
+        );
         pasangKursorTangan();
+
+        // Live search saat mengetik
+        jTextField1.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { muatDataTabel(); }
+        });
+
+        // Filter program & hasil seleksi
+        jComboBox1.addActionListener(e -> muatDataTabel());
+        jComboBox2.addActionListener(e -> muatDataTabel());
+
+        // Tombol Edit (jButton1) & Delete (jButton3)
+        jButton1.addActionListener(e -> editSeleksiTerpilih());
+        jButton3.addActionListener(e -> hapusSeleksiTerpilih());
+
+        muatDataTabel();
     }
-    
-     private void pasangKursorTangan() {
-    java.awt.Cursor hand = new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR);
-    jComboBox1.setCursor(hand);
-    jButton1.setCursor(hand);
-    jButton2.setCursor(hand);
-    jButton3.setCursor(hand);
-}
+
+    private void pasangKursorTangan() {
+        java.awt.Cursor hand = new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR);
+        jComboBox1.setCursor(hand);
+        jComboBox2.setCursor(hand);
+        jButton1.setCursor(hand);
+        jButton2.setCursor(hand);
+        jButton3.setCursor(hand);
+    }
+
+    public void muatDataTabel() {
+        String keyword = jTextField1.getText();
+        String program = jComboBox1.getSelectedItem() != null
+                ? jComboBox1.getSelectedItem().toString() : "Semua Program";
+        String hasil = jComboBox2.getSelectedItem() != null
+                ? jComboBox2.getSelectedItem().toString() : "Semua Hasil Seleksi";
+
+        jTable1.setModel(ctrl.getTabelSeleksi(keyword, program, hasil));
+
+        java.util.Map<String, String> stats = ctrl.getStatistikSeleksi();
+        jLabel13.setText(stats.get("siap_seleksi"));
+        jLabel18.setText(stats.get("lolos"));
+        jLabel21.setText(stats.get("tidak_lolos"));
+    }
+
+    private void editSeleksiTerpilih() {
+        int baris = jTable1.getSelectedRow();
+        if (baris == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih baris peserta yang ingin diedit penilaiannya!",
+                    "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String idPendaftaran = jTable1.getValueAt(baris, 0).toString();
+        java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
+        java.awt.Frame frameOwner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
+
+        Form_Seleksi dialog = new Form_Seleksi(frameOwner, true, idPendaftaran);
+        dialog.setLocationRelativeTo(win);
+        dialog.setVisible(true);
+        muatDataTabel();
+    }
+
+    private void hapusSeleksiTerpilih() {
+        int baris = jTable1.getSelectedRow();
+        if (baris == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih baris peserta yang hasil seleksinya ingin dihapus!",
+                    "Peringatan", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String idReg = jTable1.getValueAt(baris, 0).toString();
+        String nama = jTable1.getValueAt(baris, 1).toString();
+
+        int konfirmasi = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Hapus hasil penilaian seleksi untuk:\n"
+                + idReg + " - " + nama + "?\n\n"
+                + "(Status peserta akan dikembalikan ke 'Menunggu' / Siap Seleksi)",
+                "Konfirmasi Hapus", javax.swing.JOptionPane.YES_NO_OPTION,
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+
+        if (konfirmasi == javax.swing.JOptionPane.YES_OPTION && ctrl.hapusSeleksi(idReg)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Data penilaian seleksi berhasil dihapus.",
+                    "Sukses", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            muatDataTabel();
+        }
+    }
     
     private void pasangGambar() {
         jLabel2.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/user-multiple-svgrepo-com.svg", 40, 40));
@@ -346,8 +428,9 @@ public class Seleksi extends javax.swing.JPanel {
         java.awt.Window win = javax.swing.SwingUtilities.getWindowAncestor(this);
         java.awt.Frame frameOwner = (win instanceof java.awt.Frame) ? (java.awt.Frame) win : null;
         Form_Seleksi dialog = new Form_Seleksi(frameOwner, true);
-        dialog.setLocationRelativeTo(null); // ganti jadi dialog.setLocationRelativeTo(win); jika ingin di tengah window Main
+        dialog.setLocationRelativeTo(win);
         dialog.setVisible(true);
+        muatDataTabel();
     }//GEN-LAST:event_jButton2ActionPerformed
 
 

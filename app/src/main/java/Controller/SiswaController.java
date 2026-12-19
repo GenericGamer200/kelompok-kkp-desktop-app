@@ -858,4 +858,308 @@ public class SiswaController {
         stats.put("peserta_belum_lunas", jmlPesertaBelumLunas + " Peserta");
         return stats;
     }
+    
+    // =========================================================================
+    // 5. CRUD & STATISTIK SELEKSI (Seleksi.java & Form_Seleksi.java)
+    // =========================================================================
+
+    private void ensureTabelSeleksi(Connection conn) throws SQLException {
+        String sql = """
+            CREATE TABLE IF NOT EXISTS seleksi (
+                id_seleksi INTEGER PRIMARY KEY AUTOINCREMENT,
+                id_pendaftaran TEXT NOT NULL UNIQUE,
+                tanggal_seleksi TEXT,
+                nilai_bahasa INTEGER DEFAULT 0,
+                catatan_bahasa TEXT,
+                nilai_wawancara INTEGER DEFAULT 0,
+                catatan_wawancara TEXT,
+                kesimpulan_kesehatan TEXT,
+                keputusan_akhir TEXT,
+                status_lanjutan TEXT,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (id_pendaftaran) REFERENCES siswa(id_pendaftaran) ON DELETE CASCADE
+            )
+            """;
+        try (Statement st = conn.createStatement()) {
+            st.execute("PRAGMA foreign_keys = ON;");
+            st.execute(sql);
+        }
+    }
+
+    public List<String> getDaftarPesertaBelumSeleksi() {
+        List<String> list = new ArrayList<>();
+        Connection conn = Koneksi.getConnection();
+        if (conn == null) return list;
+
+        String sql = """
+            SELECT s.id_pendaftaran, s.nama_lengkap, s.program
+            FROM siswa s
+            LEFT JOIN seleksi sel ON s.id_pendaftaran = sel.id_pendaftaran
+            WHERE sel.id_pendaftaran IS NULL
+            ORDER BY s.id_pendaftaran DESC
+            """;
+
+        try {
+            ensureTabelSeleksi(conn);
+            try (Statement st = conn.createStatement();
+                 ResultSet rs = st.executeQuery(sql)) {
+                while (rs.next()) {
+                    list.add(rs.getString("id_pendaftaran") + " - " + rs.getString("nama_lengkap")
+                            + " (" + rs.getString("program") + ")");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error getDaftarPesertaBelumSeleksi: " + e.getMessage());
+        }
+        return list;
+    }
+
+    public boolean simpanSeleksi(String idPendaftaran, String tanggalSeleksi,
+            int nilaiBahasa, String catatanBahasa, int nilaiWawancara, String catatanWawancara,
+            String kesimpulanKesehatan, String keputusanAkhir, String statusLanjutan) {
+        String sql = """
+            INSERT INTO seleksi (
+                id_pendaftaran, tanggal_seleksi, nilai_bahasa, catatan_bahasa,
+                nilai_wawancara, catatan_wawancara, kesimpulan_kesehatan,
+                keputusan_akhir, status_lanjutan
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """;
+        return eksekusiSimpanAtauUpdateSeleksi(sql, false, idPendaftaran, tanggalSeleksi,
+                nilaiBahasa, catatanBahasa, nilaiWawancara, catatanWawancara,
+                kesimpulanKesehatan, keputusanAkhir, statusLanjutan);
+    }
+
+    public boolean updateSeleksi(String idPendaftaran, String tanggalSeleksi,
+            int nilaiBahasa, String catatanBahasa, int nilaiWawancara, String catatanWawancara,
+            String kesimpulanKesehatan, String keputusanAkhir, String statusLanjutan) {
+        String sql = """
+            UPDATE seleksi SET
+                tanggal_seleksi = ?, nilai_bahasa = ?, catatan_bahasa = ?,
+                nilai_wawancara = ?, catatan_wawancara = ?, kesimpulan_kesehatan = ?,
+                keputusan_akhir = ?, status_lanjutan = ?
+            WHERE id_pendaftaran = ?
+            """;
+        return eksekusiSimpanAtauUpdateSeleksi(sql, true, idPendaftaran, tanggalSeleksi,
+                nilaiBahasa, catatanBahasa, nilaiWawancara, catatanWawancara,
+                kesimpulanKesehatan, keputusanAkhir, statusLanjutan);
+    }
+
+    private boolean eksekusiSimpanAtauUpdateSeleksi(String sql, boolean isUpdate,
+            String idPendaftaran, String tanggalSeleksi, int nilaiBahasa, String catatanBahasa,
+            int nilaiWawancara, String catatanWawancara, String kesimpulanKesehatan,
+            String keputusanAkhir, String statusLanjutan) {
+        Connection conn = Koneksi.getConnection();
+        if (conn == null) return false;
+
+        String keputusanFix = (keputusanAkhir == null) ? "Tidak Lolos" : keputusanAkhir.trim();
+        String statusFix = "Lolos".equalsIgnoreCase(keputusanFix)
+                ? (statusLanjutan == null || statusLanjutan.trim().isEmpty() ? "Penjurusan & Pemantapan" : statusLanjutan.trim())
+                : "-";
+
+        try {
+            ensureTabelSeleksi(conn);
+            conn.setAutoCommit(false);
+
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                if (isUpdate) {
+                    ps.setString(1, tanggalSeleksi);
+                    ps.setInt(2, nilaiBahasa);
+                    ps.setString(3, catatanBahasa);
+                    ps.setInt(4, nilaiWawancara);
+                    ps.setString(5, catatanWawancara);
+                    ps.setString(6, kesimpulanKesehatan);
+                    ps.setString(7, keputusanFix);
+                    ps.setString(8, statusFix);
+                    ps.setString(9, idPendaftaran);
+                } else {
+                    ps.setString(1, idPendaftaran);
+                    ps.setString(2, tanggalSeleksi);
+                    ps.setInt(3, nilaiBahasa);
+                    ps.setString(4, catatanBahasa);
+                    ps.setInt(5, nilaiWawancara);
+                    ps.setString(6, catatanWawancara);
+                    ps.setString(7, kesimpulanKesehatan);
+                    ps.setString(8, keputusanFix);
+                    ps.setString(9, statusFix);
+                }
+                if (ps.executeUpdate() <= 0) {
+                    conn.rollback();
+                    return false;
+                }
+            }
+
+            // Sinkronkan status_seleksi ke tabel siswa agar Dashboard.java ikut terupdate
+            try (PreparedStatement psSiswa = conn.prepareStatement(
+                    "UPDATE siswa SET status_seleksi = ? WHERE id_pendaftaran = ?")) {
+                psSiswa.setString(1, keputusanFix);
+                psSiswa.setString(2, idPendaftaran);
+                psSiswa.executeUpdate();
+            }
+
+            conn.commit();
+            return true;
+        } catch (SQLException e) {
+            try { conn.rollback(); } catch (SQLException ignored) {}
+            System.err.println("Error simpan/update seleksi: " + e.getMessage());
+            return false;
+        } finally {
+            try { conn.setAutoCommit(true); } catch (SQLException ignored) {}
+        }
+    }
+
+    public Map<String, String> getSeleksiById(String idPendaftaran) {
+        Map<String, String> data = new HashMap<>();
+        Connection conn = Koneksi.getConnection();
+        if (conn == null) return data;
+
+        String sql = "SELECT * FROM seleksi WHERE id_pendaftaran = ?";
+        try {
+            ensureTabelSeleksi(conn);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, idPendaftaran);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        data.put("id_pendaftaran", rs.getString("id_pendaftaran"));
+                        data.put("tanggal_seleksi", rs.getString("tanggal_seleksi"));
+                        data.put("nilai_bahasa", String.valueOf(rs.getInt("nilai_bahasa")));
+                        data.put("catatan_bahasa", rs.getString("catatan_bahasa"));
+                        data.put("nilai_wawancara", String.valueOf(rs.getInt("nilai_wawancara")));
+                        data.put("catatan_wawancara", rs.getString("catatan_wawancara"));
+                        data.put("kesimpulan_kesehatan", rs.getString("kesimpulan_kesehatan"));
+                        data.put("keputusan_akhir", rs.getString("keputusan_akhir"));
+                        data.put("status_lanjutan", rs.getString("status_lanjutan"));
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error getSeleksiById: " + e.getMessage());
+        }
+        return data;
+    }
+
+    public boolean hapusSeleksi(String idPendaftaran) {
+        Connection conn = Koneksi.getConnection();
+        if (conn == null) return false;
+
+        try {
+            ensureTabelSeleksi(conn);
+            conn.setAutoCommit(false);
+
+            int terhapus;
+            try (PreparedStatement ps = conn.prepareStatement("DELETE FROM seleksi WHERE id_pendaftaran = ?")) {
+                ps.setString(1, idPendaftaran);
+                terhapus = ps.executeUpdate();
+            }
+
+            try (PreparedStatement psSiswa = conn.prepareStatement(
+                    "UPDATE siswa SET status_seleksi = 'Menunggu' WHERE id_pendaftaran = ?")) {
+                psSiswa.setString(1, idPendaftaran);
+                psSiswa.executeUpdate();
+            }
+
+            conn.commit();
+            return terhapus > 0;
+        } catch (SQLException e) {
+            try { conn.rollback(); } catch (SQLException ignored) {}
+            System.err.println("Error hapusSeleksi: " + e.getMessage());
+            return false;
+        } finally {
+            try { conn.setAutoCommit(true); } catch (SQLException ignored) {}
+        }
+    }
+
+    public DefaultTableModel getTabelSeleksi(String keyword, String program, String hasilSeleksi) {
+        String[] kolom = {"No. Pendaftaran", "Nama Peserta", "Program", "Hasil Akhir", "Status"};
+        DefaultTableModel model = new DefaultTableModel(null, kolom) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        Connection conn = Koneksi.getConnection();
+        if (conn == null) return model;
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT s.id_pendaftaran, s.nama_lengkap, s.program, sel.keputusan_akhir, sel.status_lanjutan "
+                + "FROM seleksi sel "
+                + "JOIN siswa s ON s.id_pendaftaran = sel.id_pendaftaran "
+                + "WHERE (s.nama_lengkap LIKE ? OR s.id_pendaftaran LIKE ?) "
+        );
+
+        boolean filterProgram = program != null && !"Semua Program".equalsIgnoreCase(program.trim());
+        boolean filterHasil = hasilSeleksi != null && !"Semua Hasil Seleksi".equalsIgnoreCase(hasilSeleksi.trim());
+
+        if (filterProgram) {
+            sql.append("AND s.program = ? ");
+        }
+        if (filterHasil) {
+            sql.append("AND sel.keputusan_akhir = ? ");
+        }
+        sql.append("ORDER BY s.id_pendaftaran DESC");
+
+        String cari = "%" + (keyword == null ? "" : keyword.trim()) + "%";
+
+        try {
+            ensureTabelSeleksi(conn);
+            try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+                int idx = 1;
+                ps.setString(idx++, cari);
+                ps.setString(idx++, cari);
+                if (filterProgram) ps.setString(idx++, program.trim());
+                if (filterHasil) ps.setString(idx, hasilSeleksi.trim());
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        model.addRow(new Object[]{
+                            rs.getString("id_pendaftaran"),
+                            rs.getString("nama_lengkap"),
+                            rs.getString("program"),
+                            rs.getString("keputusan_akhir"),
+                            rs.getString("status_lanjutan")
+                        });
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error getTabelSeleksi: " + e.getMessage());
+        }
+        return model;
+    }
+
+    public Map<String, String> getStatistikSeleksi() {
+        Map<String, String> stats = new HashMap<>();
+        int siapSeleksi = 0;
+        int lolos = 0;
+        int tidakLolos = 0;
+
+        Connection conn = Koneksi.getConnection();
+        if (conn != null) {
+            try {
+                ensureTabelSeleksi(conn);
+                try (Statement st = conn.createStatement()) {
+                    try (ResultSet rs = st.executeQuery(
+                            "SELECT COUNT(*) FROM siswa s LEFT JOIN seleksi sel ON s.id_pendaftaran = sel.id_pendaftaran "
+                            + "WHERE sel.id_pendaftaran IS NULL")) {
+                        if (rs.next()) siapSeleksi = rs.getInt(1);
+                    }
+                    try (ResultSet rs = st.executeQuery(
+                            "SELECT COUNT(*) FROM seleksi WHERE keputusan_akhir = 'Lolos'")) {
+                        if (rs.next()) lolos = rs.getInt(1);
+                    }
+                    try (ResultSet rs = st.executeQuery(
+                            "SELECT COUNT(*) FROM seleksi WHERE keputusan_akhir = 'Tidak Lolos'")) {
+                        if (rs.next()) tidakLolos = rs.getInt(1);
+                    }
+                }
+            } catch (SQLException e) {
+                System.err.println("Error getStatistikSeleksi: " + e.getMessage());
+            }
+        }
+
+        stats.put("siap_seleksi", String.valueOf(siapSeleksi));
+        stats.put("lolos", String.valueOf(lolos));
+        stats.put("tidak_lolos", String.valueOf(tidakLolos));
+        return stats;
+    }
 }

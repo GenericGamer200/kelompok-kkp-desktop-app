@@ -12,21 +12,220 @@ public class Form_Seleksi extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Form_Seleksi.class.getName());
 
-    /**
-     * Creates new form Form_Seleksi
-     */
+       private final Controller.SiswaController ctrl = new Controller.SiswaController();
+    private String idPendaftaranEdit = null;
+
+    // Constructor 1: Mode Input Penilaian Baru
     public Form_Seleksi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         pasangKursorTangan();
+        inisialisasiForm();
     }
-    
+
+    // Constructor 2: Mode Edit Penilaian Peserta
+    public Form_Seleksi(java.awt.Frame parent, boolean modal, String idPendaftaranEdit) {
+        this(parent, modal);
+        this.idPendaftaranEdit = idPendaftaranEdit;
+        if (idPendaftaranEdit != null) {
+            jLabel1.setText("Edit Penilaian Peserta");
+            jButton1.setText("Update Penilaian");
+
+            // Mode edit memuat semua peserta agar ID yang sudah dinilai tetap muncul
+            jComboBox1.removeAllItems();
+            jComboBox1.addItem("-- Pilih Peserta --");
+            for (String item : ctrl.getDaftarPesertaDropdown()) {
+                jComboBox1.addItem(item);
+            }
+            pilihPesertaDiDropdown(idPendaftaranEdit);
+            jComboBox1.setEnabled(false);
+
+            muatDataEdit(idPendaftaranEdit);
+        }
+    }
+
     private void pasangKursorTangan() {
-    java.awt.Cursor hand = new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR);
-    jComboBox1.setCursor(hand);
-    jButton1.setCursor(hand);
-    jButton2.setCursor(hand);
-}
+        java.awt.Cursor hand = new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR);
+        jComboBox1.setCursor(hand);
+        jComboBox2.setCursor(hand);
+        jComboBox9.setCursor(hand);
+        jComboBox10.setCursor(hand);
+        jButton1.setCursor(hand);
+        jButton2.setCursor(hand);
+    }
+
+    private void inisialisasiForm() {
+        setResizable(false);
+        jDateChooser1.setDate(new java.util.Date());
+
+        jTextField1.putClientProperty(
+                com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT, "0 - 100");
+        jTextField4.putClientProperty(
+                com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT, "0 - 100");
+        jTextField2.putClientProperty(
+                com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT, "Catatan penguji bahasa (opsional)");
+        jTextField3.putClientProperty(
+                com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT, "Catatan pewawancara (opsional)");
+
+        // Mode tambah: hanya tampilkan peserta yang belum dinilai
+        jComboBox1.removeAllItems();
+        jComboBox1.addItem("-- Pilih Peserta --");
+        for (String item : ctrl.getDaftarPesertaBelumSeleksi()) {
+            jComboBox1.addItem(item);
+        }
+
+        // Otomatis aktif/nonaktifkan combo Status sesuai Keputusan Akhir
+        jComboBox9.addActionListener(e -> aturStatusLanjutan());
+        aturStatusLanjutan();
+
+        // Tombol Simpan & Batal
+        jButton1.addActionListener(e -> simpanAtauUpdatePenilaian());
+        jButton2.addActionListener(e -> dispose());
+    }
+
+    private void aturStatusLanjutan() {
+        String keputusan = jComboBox9.getSelectedItem() != null
+                ? jComboBox9.getSelectedItem().toString().trim() : "";
+        jComboBox10.setEnabled("Lolos".equalsIgnoreCase(keputusan));
+    }
+
+    private void pilihPesertaDiDropdown(String idPendaftaran) {
+        for (int i = 0; i < jComboBox1.getItemCount(); i++) {
+            String item = jComboBox1.getItemAt(i);
+            if (item != null && item.startsWith(idPendaftaran + " - ")) {
+                jComboBox1.setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+
+    // Mencocokkan nilai combo tanpa terpengaruh spasi berlebih (mis. "Lolos " vs "Lolos")
+    private void pilihComboByTrim(javax.swing.JComboBox<String> combo, String target) {
+        if (target == null) return;
+        for (int i = 0; i < combo.getItemCount(); i++) {
+            String item = combo.getItemAt(i);
+            if (item != null && item.trim().equalsIgnoreCase(target.trim())) {
+                combo.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
+
+    private void muatDataEdit(String idReg) {
+        java.util.Map<String, String> data = ctrl.getSeleksiById(idReg);
+        if (data.isEmpty()) return;
+
+        String tgl = data.get("tanggal_seleksi");
+        if (tgl != null && !tgl.trim().isEmpty()) {
+            try {
+                jDateChooser1.setDate(new java.text.SimpleDateFormat("yyyy-MM-dd").parse(tgl.trim()));
+            } catch (java.text.ParseException ignored) {}
+        }
+
+        jTextField1.setText(data.getOrDefault("nilai_bahasa", ""));
+        jTextField2.setText(data.getOrDefault("catatan_bahasa", ""));
+        jTextField4.setText(data.getOrDefault("nilai_wawancara", ""));
+        jTextField3.setText(data.getOrDefault("catatan_wawancara", ""));
+
+        pilihComboByTrim(jComboBox2, data.get("kesimpulan_kesehatan"));
+        pilihComboByTrim(jComboBox9, data.get("keputusan_akhir"));
+        aturStatusLanjutan();
+        if (jComboBox10.isEnabled()) {
+            pilihComboByTrim(jComboBox10, data.get("status_lanjutan"));
+        }
+    }
+
+    private int parseNilai(String teks, String namaTes) {
+        String bersih = (teks == null) ? "" : teks.trim();
+        if (bersih.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Nilai " + namaTes + " wajib diisi (0 - 100)!",
+                    "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return -1;
+        }
+        try {
+            int nilai = Integer.parseInt(bersih);
+            if (nilai < 0 || nilai > 100) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Nilai " + namaTes + " harus di antara 0 sampai 100!",
+                        "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+                return -1;
+            }
+            return nilai;
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Nilai " + namaTes + " harus berupa angka bulat!",
+                    "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return -1;
+        }
+    }
+
+    private void simpanAtauUpdatePenilaian() {
+        boolean modeEdit = (idPendaftaranEdit != null);
+
+        if (!modeEdit && (jComboBox1.getSelectedIndex() <= 0 || jComboBox1.getSelectedItem() == null)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Pilih peserta yang akan dinilai terlebih dahulu!",
+                    "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String tglSeleksi = ctrl.formatTanggal(jDateChooser1);
+        if (tglSeleksi.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Tanggal seleksi wajib diisi!",
+                    "Validasi", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int nilaiBahasa = parseNilai(jTextField1.getText(), "Tes Bahasa Jepang");
+        if (nilaiBahasa == -1) return;
+
+        int nilaiWawancara = parseNilai(jTextField4.getText(), "Tes Wawancara");
+        if (nilaiWawancara == -1) return;
+
+        String catatanBahasa = jTextField2.getText().trim();
+        String catatanWawancara = jTextField3.getText().trim();
+        String kesehatan = jComboBox2.getSelectedItem() != null
+                ? jComboBox2.getSelectedItem().toString().trim() : "Fit / Sehat";
+        String keputusan = jComboBox9.getSelectedItem() != null
+                ? jComboBox9.getSelectedItem().toString().trim() : "Tidak Lolos";
+        String statusLanjutan = "Lolos".equalsIgnoreCase(keputusan) && jComboBox10.getSelectedItem() != null
+                ? jComboBox10.getSelectedItem().toString().trim() : "-";
+
+        // Peringatan logis jika hasil kesehatan Unfit namun diputuskan Lolos
+        if ("Unfit / Tidak Sehat".equalsIgnoreCase(kesehatan) && "Lolos".equalsIgnoreCase(keputusan)) {
+            int lanjut = javax.swing.JOptionPane.showConfirmDialog(this,
+                    "Kesimpulan kesehatan peserta adalah 'Unfit / Tidak Sehat'.\n"
+                    + "Yakin tetap memutuskan peserta ini Lolos?",
+                    "Konfirmasi Keputusan", javax.swing.JOptionPane.YES_NO_OPTION,
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+            if (lanjut != javax.swing.JOptionPane.YES_OPTION) return;
+        }
+
+        String pilihanPeserta = jComboBox1.getSelectedItem().toString();
+        String idPendaftaran = modeEdit ? idPendaftaranEdit : pilihanPeserta.split(" - ")[0].trim();
+
+        boolean sukses = modeEdit
+                ? ctrl.updateSeleksi(idPendaftaran, tglSeleksi, nilaiBahasa, catatanBahasa,
+                        nilaiWawancara, catatanWawancara, kesehatan, keputusan, statusLanjutan)
+                : ctrl.simpanSeleksi(idPendaftaran, tglSeleksi, nilaiBahasa, catatanBahasa,
+                        nilaiWawancara, catatanWawancara, kesehatan, keputusan, statusLanjutan);
+
+        if (sukses) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    (modeEdit ? "Data penilaian berhasil diperbarui!\n" : "Penilaian peserta berhasil disimpan!\n")
+                    + "Peserta: " + pilihanPeserta + "\n"
+                    + "Hasil Akhir: " + keputusan,
+                    "Sukses", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            dispose();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Gagal menyimpan data penilaian ke database.",
+                    "Error Database", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
