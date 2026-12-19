@@ -23,7 +23,15 @@ public class Form_Pembayaran extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         inisialisasiForm();
+        pasangKursorTangan();
     }
+    
+     private void pasangKursorTangan() {
+    java.awt.Cursor hand = new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR);
+    jComboBox1.setCursor(hand);
+    jButton1.setCursor(hand);
+    jButton2.setCursor(hand);
+}
 
     // Constructor 2: Mode Edit Pembayaran Peserta (3 Parameter)
     public Form_Pembayaran(java.awt.Frame parent, boolean modal, String idPendaftaranEdit) {
@@ -306,7 +314,6 @@ public class Form_Pembayaran extends javax.swing.JDialog {
         jButton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(726, 630));
 
         jPanel1.setBackground(new java.awt.Color(11, 111, 164));
         jPanel1.setPreferredSize(new java.awt.Dimension(726, 80));
@@ -350,6 +357,8 @@ public class Form_Pembayaran extends javax.swing.JDialog {
         jLabel3.setText("Data Peserta");
 
         jLabel4.setText("Pilih Peserta");
+
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
 
         jLabel5.setText("Tanggal Transaksi");
 
@@ -503,7 +512,7 @@ public class Form_Pembayaran extends javax.swing.JDialog {
         jLabel12.setText("Bank / No. Referensi & Catatan");
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel11.setText("Komponen Pembayaran");
+        jLabel11.setText("Metode Pembayaran");
 
         buttonGroup1.add(jRadioButton1);
         jRadioButton1.setText("Tunai / Cash (Kasir LPK)");
@@ -519,17 +528,14 @@ public class Form_Pembayaran extends javax.swing.JDialog {
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLabel11)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 428, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel11)
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addGap(21, 21, 21)
                         .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel7Layout.createSequentialGroup()
                                 .addComponent(jRadioButton2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jRadioButton1)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 186, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jRadioButton1))
                             .addGroup(jPanel7Layout.createSequentialGroup()
                                 .addGap(21, 21, 21)
                                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -560,6 +566,7 @@ public class Form_Pembayaran extends javax.swing.JDialog {
         jButton1.setBackground(new java.awt.Color(11, 111, 164));
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Simpan Pembayaran");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setText("Batal");
 
@@ -618,6 +625,14 @@ public class Form_Pembayaran extends javax.swing.JDialog {
     private void jCheckBox7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox7ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jCheckBox7ActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
