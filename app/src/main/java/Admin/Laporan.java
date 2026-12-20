@@ -18,11 +18,8 @@ import com.lowagie.text.pdf.PdfWriter;
 import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
 import java.awt.Desktop;
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -36,6 +33,18 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JRadioButton;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.DataFormat;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFFont;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /**
  *
@@ -295,7 +304,7 @@ public class Laporan extends javax.swing.JPanel {
 
         File target = isPdf
                 ? pilihLokasiSimpan(namaDefault, "pdf", "File PDF (*.pdf)")
-                : pilihLokasiSimpan(namaDefault, "csv", "Excel CSV (*.csv)");
+                : pilihLokasiSimpan(namaDefault, "xlsx", "Microsoft Excel (*.xlsx)");
 
         if (target == null) return; // user klik Cancel
 
@@ -303,7 +312,7 @@ public class Laporan extends javax.swing.JPanel {
             if (isPdf) {
                 eksporKePdf(target, judulLaporan, headers, rows);
             } else {
-                eksporKeCsv(target, headers, rows);
+                eksporKeXlsx(target, judulLaporan, headers, rows);
             }
 
             int buka = JOptionPane.showConfirmDialog(
@@ -356,20 +365,84 @@ public class Laporan extends javax.swing.JPanel {
         doc.close();
     }
 
-    private void eksporKeCsv(File file, String[] headers, List<String[]> rows) throws Exception {
-        try (BufferedWriter bw = new BufferedWriter(
-                new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8))) {
-            bw.write('\uFEFF'); // BOM agar Microsoft Excel otomatis membaca UTF-8
-            bw.write(String.join(";", headers));
-            bw.newLine();
-            for (String[] row : rows) {
-                String[] safe = new String[row.length];
-                for (int i = 0; i < row.length; i++) {
-                    safe[i] = "\"" + row[i].replace("\"", "\"\"") + "\"";
-                }
-                bw.write(String.join(";", safe));
-                bw.newLine();
+    private void eksporKeXlsx(File file, String judul, String[] headers, List<String[]> rows) throws Exception {
+        try (Workbook workbook = new XSSFWorkbook();
+             FileOutputStream out = new FileOutputStream(file)) {
+
+            Sheet sheet = workbook.createSheet("Laporan");
+
+            // Style Header (Biru + Teks Putih Tebal + Border)
+            CellStyle headerStyle = workbook.createCellStyle();
+            headerStyle.setFillForegroundColor(IndexedColors.ROYAL_BLUE.getIndex());
+            headerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+            headerStyle.setAlignment(HorizontalAlignment.CENTER);
+            headerStyle.setBorderTop(BorderStyle.THIN);
+            headerStyle.setBorderBottom(BorderStyle.THIN);
+            headerStyle.setBorderLeft(BorderStyle.THIN);
+            headerStyle.setBorderRight(BorderStyle.THIN);
+
+            XSSFFont headerFont = (XSSFFont) workbook.createFont();
+            headerFont.setBold(true);
+            headerFont.setColor(IndexedColors.WHITE.getIndex());
+            headerStyle.setFont(headerFont);
+
+            // Style Isi Tabel (Teks Biasa + Border)
+            CellStyle bodyStyle = workbook.createCellStyle();
+            bodyStyle.setBorderTop(BorderStyle.THIN);
+            bodyStyle.setBorderBottom(BorderStyle.THIN);
+            bodyStyle.setBorderLeft(BorderStyle.THIN);
+            bodyStyle.setBorderRight(BorderStyle.THIN);
+
+            // Style Angka Rupiah untuk kolom Nominal
+            CellStyle rupiahStyle = workbook.createCellStyle();
+            rupiahStyle.cloneStyleFrom(bodyStyle);
+            DataFormat df = workbook.createDataFormat();
+            rupiahStyle.setDataFormat(df.getFormat("\"Rp \"#,##0"));
+
+            // Baris 0: Judul Laporan
+            Row titleRow = sheet.createRow(0);
+            Cell titleCell = titleRow.createCell(0);
+            titleCell.setCellValue(judul);
+            CellStyle titleStyle = workbook.createCellStyle();
+            XSSFFont titleFont = (XSSFFont) workbook.createFont();
+            titleFont.setBold(true);
+            titleFont.setFontHeightInPoints((short) 14);
+            titleStyle.setFont(titleFont);
+            titleCell.setCellStyle(titleStyle);
+
+            // Baris 2: Header Kolom
+            Row headerRow = sheet.createRow(2);
+            for (int c = 0; c < headers.length; c++) {
+                Cell cell = headerRow.createCell(c);
+                cell.setCellValue(headers[c]);
+                cell.setCellStyle(headerStyle);
             }
+
+            // Baris 3 dst: Data
+            for (int r = 0; r < rows.size(); r++) {
+                Row dataRow = sheet.createRow(r + 3);
+                String[] rowData = rows.get(r);
+                for (int c = 0; c < rowData.length; c++) {
+                    Cell cell = dataRow.createCell(c);
+                    String val = rowData[c];
+
+                    // Jika header kolom adalah "Nominal" dan nilainya angka, simpan sebagai angka asli
+                    if ("Nominal".equalsIgnoreCase(headers[c]) && val != null && val.matches("\\d+")) {
+                        cell.setCellValue(Double.parseDouble(val));
+                        cell.setCellStyle(rupiahStyle);
+                    } else {
+                        cell.setCellValue(val);
+                        cell.setCellStyle(bodyStyle);
+                    }
+                }
+            }
+
+            // Auto-size semua kolom agar tidak terpotong
+            for (int c = 0; c < headers.length; c++) {
+                sheet.autoSizeColumn(c);
+            }
+
+            workbook.write(out);
         }
     }
     

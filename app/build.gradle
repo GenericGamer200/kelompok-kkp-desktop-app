@@ -42,7 +42,12 @@ dependencies {
     // 6. Testing JUnit 5
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    //7. output file xlsx
+    implementation 'org.apache.poi:poi-ooxml:6.0.1'
 }
+
+    
 
 application {
     mainClass = 'com.kkp.app.MainApp'
