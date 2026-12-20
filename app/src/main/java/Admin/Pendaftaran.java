@@ -38,7 +38,6 @@ public class Pendaftaran extends javax.swing.JPanel {
     jButton1.setCursor(hand);
     jButton2.setCursor(hand);
     jButton3.setCursor(hand);
-    jButton4.setCursor(hand);
 }
     
     private void editPesertaTerpilih() {
@@ -131,7 +130,6 @@ public class Pendaftaran extends javax.swing.JPanel {
         jTable1 = new javax.swing.JTable();
         roundedPanel3 = new Components.RoundedPanel();
         jPanel5 = new javax.swing.JPanel();
-        jButton4 = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         roundedPanel4 = new Components.RoundedPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -259,20 +257,15 @@ public class Pendaftaran extends javax.swing.JPanel {
         roundedPanel3.setPreferredSize(new java.awt.Dimension(180, 259));
         roundedPanel3.setLayout(new java.awt.BorderLayout());
 
-        jButton4.setText("Ekspor Data");
-
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
+            .addGap(0, 180, Short.MAX_VALUE)
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                .addContainerGap(59, Short.MAX_VALUE)
-                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+            .addGap(0, 100, Short.MAX_VALUE)
         );
 
         roundedPanel3.add(jPanel5, java.awt.BorderLayout.PAGE_END);
@@ -389,7 +382,6 @@ public class Pendaftaran extends javax.swing.JPanel {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
