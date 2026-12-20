@@ -47,9 +47,15 @@ public class MainApp {
         UIManager.put("TableHeader.separatorColor", new Color(226, 232, 240));
         UIManager.put("TableHeader.bottomSeparatorColor", new Color(203, 213, 225));
         
+        //cek koneksi ke db
+        java.sql.Connection c = Database.Koneksi.getConnection();
+System.out.println("Status DB: " + (c != null ? "TERHUBUNG -> " + new java.io.File("astha_academy.db").getAbsolutePath() : "GAGAL"));
 
+        //default set window full screen
         SwingUtilities.invokeLater(() -> {
-            new Main().setVisible(true);
-        });
-    }
+            Main mainFrame = new Main();
+            mainFrame.setResizable(true);
+            mainFrame.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+            mainFrame.setVisible(true);
+        });   }
 }

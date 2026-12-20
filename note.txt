@@ -1,0 +1,4 @@
+btn cetak laporan di dashboard admin ilangin semua. hook btn Kelola keuangan ke tab keuangan. hook btn verifikasi dokumen ke tab dokumen
+buat jpanel evaluasi isinya evaluasi mutu dan guru
+di tab siswaAdmin di table, tambahin kelayakan wawancara dan di edit data peserta, status kepesertaan "lulus / siap berangkat" pisah jadi dua. tambahin btn cetak kelayakan wawancara dan btn cetak laporan keberangkatan
+di tab keuangan dan tab dokumen untuk admin, pas sidebar muncul, sisi kanannya jadi kepotong
