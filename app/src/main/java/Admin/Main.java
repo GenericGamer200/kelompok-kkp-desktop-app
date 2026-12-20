@@ -21,7 +21,30 @@ public class Main extends javax.swing.JFrame {
         tampilkanPanel(new Admin.Dashboard());
         setResizable(false);
         setLocationRelativeTo(null);
+        pasangKursorTangan();
+        pasangGambar();
     }
+    
+    private void pasangGambar() {
+    jButton1.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/home-svgrepo-com.svg", 20, 20));
+    jButton1.setIconTextGap(7);
+    jButton2.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/forms-document-svgrepo-com.svg", 20, 20));
+    jButton2.setIconTextGap(7);
+    jButton4.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/payment-method-svgrepo-com.svg", 20, 20));
+    jButton4.setIconTextGap(7);
+    jButton3.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/clipboard-with-a-list-svgrepo-com.svg", 20, 20));
+    jButton3.setIconTextGap(7);
+    jButton5.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/documentation-document-svgrepo-com.svg", 20, 20));
+    jButton5.setIconTextGap(7);
+    }
+    private void pasangKursorTangan() {
+    java.awt.Cursor hand = new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR);
+    jButton1.setCursor(hand);
+    jButton2.setCursor(hand);
+    jButton3.setCursor(hand);
+    jButton4.setCursor(hand);
+    jButton5.setCursor(hand);
+}
     void tampilkanPanel(javax.swing.JPanel panelBaru) {
     panelKonten.setLayout(new java.awt.BorderLayout());
     panelKonten.removeAll();
@@ -56,36 +79,62 @@ public class Main extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
         panelKonten = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1024, 680));
+        setPreferredSize(new java.awt.Dimension(1024, 700));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        jPanel1.setBackground(new java.awt.Color(11, 111, 164));
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 10));
         jPanel1.setPreferredSize(new java.awt.Dimension(200, 499));
         jPanel1.setLayout(new java.awt.GridLayout(8, 1, 50, 40));
         jPanel1.add(jLabel1);
 
+        jButton1.setBackground(new java.awt.Color(11, 111, 164));
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Dashboard");
         jButton1.setBorderPainted(false);
+        jButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jButton1MouseEntered(evt);
+            }
+        });
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel1.add(jButton1);
 
+        jButton2.setBackground(new java.awt.Color(11, 111, 164));
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("Pendaftaran");
         jButton2.setBorderPainted(false);
+        jButton2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel1.add(jButton2);
 
+        jButton4.setBackground(new java.awt.Color(11, 111, 164));
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
         jButton4.setText("Pembayaran");
         jButton4.setBorderPainted(false);
+        jButton4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jButton4.addActionListener(this::jButton4ActionPerformed);
         jPanel1.add(jButton4);
 
+        jButton3.setBackground(new java.awt.Color(11, 111, 164));
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
         jButton3.setText("Seleksi");
         jButton3.setBorderPainted(false);
+        jButton3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jButton3.addActionListener(this::jButton3ActionPerformed);
         jPanel1.add(jButton3);
+
+        jButton5.setBackground(new java.awt.Color(11, 111, 164));
+        jButton5.setForeground(new java.awt.Color(255, 255, 255));
+        jButton5.setText("Laporan");
+        jButton5.setBorderPainted(false);
+        jButton5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+        jPanel1.add(jButton5);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.LINE_START);
 
@@ -121,6 +170,14 @@ public class Main extends javax.swing.JFrame {
         tampilkanPanel(new Admin.Seleksi());
     }//GEN-LAST:event_jButton3ActionPerformed
 
+    private void jButton1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseEntered
+        
+    }//GEN-LAST:event_jButton1MouseEntered
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        tampilkanPanel(new Admin.Laporan());
+    }//GEN-LAST:event_jButton5ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -151,6 +208,7 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel panelKonten;
