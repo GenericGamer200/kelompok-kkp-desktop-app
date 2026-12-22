@@ -25,6 +25,7 @@ public class Main extends javax.swing.JFrame {
         pasangGambar();
     }
     
+    
     private void pasangGambar() {
     jButton1.setIcon(new com.formdev.flatlaf.extras.FlatSVGIcon("Assets/home-svgrepo-com.svg", 20, 20));
     jButton1.setIconTextGap(7);

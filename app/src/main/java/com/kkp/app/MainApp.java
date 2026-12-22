@@ -54,8 +54,6 @@ System.out.println("Status DB: " + (c != null ? "TERHUBUNG -> " + new java.io.Fi
         //default set window full screen
         SwingUtilities.invokeLater(() -> {
             Main mainFrame = new Main();
-            mainFrame.setResizable(true);
-            mainFrame.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
             mainFrame.setVisible(true);
         });   }
 }
