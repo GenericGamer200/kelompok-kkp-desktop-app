@@ -61,11 +61,11 @@ public class Pendaftarans {
     // 1. KONFIGURASI KOP SURAT & TTD (Sesuaikan dengan data resmi LPK)
     // =========================================================================
     private static final String NAMA_INSTANSI     = "LPK ASTHA ACADEMY JAPAN SCHOOL";
-    private static final String ALAMAT_INSTANSI   = "Alamat LPK Astha Academy Japan School (sesuaikan di konstanta)";
-    private static final String KONTAK_INSTANSI   = "Telp. (021) XXXXXXX  |  Email: info@asthaacademy.id";
+    private static final String ALAMAT_INSTANSI   = "Jl. Ps. Bodas Jl. Perumahan Griya Bukit Jaya 2 No.7 Ruko Blok AA, RW.8, Bojong Nangka, Kec. Gn. Putri, Kabupaten Bogor, Jawa Barat 16963";
+    private static final String KONTAK_INSTANSI   = "Telp. 0817-7056-6970  |  Email: 8asthacademy@gmail.com";
     private static final String KOTA_LAPORAN      = "Bekasi";
-    private static final String JABATAN_KIRI      = "Staf Administrasi";
-    private static final String JABATAN_KANAN     = "Pimpinan LPK Astha Academy";
+    private static final String JABATAN_KIRI      = "Staf Keuangan";
+    private static final String JABATAN_KANAN     = "Direktur LPK Astha Academy";
     private static final String LOGO_RESOURCE     = "/Assets/Logo.jpg";
     private static final String LOGO_FILE_PATH    = "app/src/main/resources/Assets/Logo.jpg";
     private static final String LOGO_FILE_ALT     = "src/main/resources/Assets/Logo.jpg";
@@ -449,8 +449,8 @@ public class Pendaftarans {
         ttd.setWidths(new float[]{50f, 50f});
         ttd.setKeepTogether(true);
 
-        ttd.addCell(buatSelTtd(KOTA_LAPORAN + ", " + tglCetak + "\n" + JABATAN_KIRI + "\n\n\n\n\n........................................", fNorm));
-        ttd.addCell(buatSelTtd(KOTA_LAPORAN + ", " + tglCetak + "\n" + JABATAN_KANAN + "\n\n\n\n\n........................................", fNorm));
+        ttd.addCell(buatSelTtd(KOTA_LAPORAN + ", " + tglCetak + "\n" + JABATAN_KIRI + "\n\n\n\n\nLukman Hakim", fNorm));
+        ttd.addCell(buatSelTtd(KOTA_LAPORAN + ", " + tglCetak + "\n" + JABATAN_KANAN + "\n\n\n\n\nWahid Masykur", fNorm));
         doc.add(ttd);
     }
 
@@ -604,8 +604,8 @@ public class Pendaftarans {
             sheet.createRow(rTtd + i).setHeightInPoints(18);
         }
 
-        mergeDanIsi(sheet, rTtd + 5, kiriStart, kiriEnd, "........................................", stCenter, 16f);
-        mergeDanIsi(sheet, rTtd + 5, kananStart, kananEnd, "........................................", stCenter, 16f);
+        mergeDanIsi(sheet, rTtd + 5, kiriStart, kiriEnd, "Lukman Hakim", stCenter, 16f);
+        mergeDanIsi(sheet, rTtd + 5, kananStart, kananEnd, "Wahid Masykur", stCenter, 16f);
     }
 
     private static void mergeDanIsi(Sheet sheet, int rowIdx, int c1, int c2, String teks, XSSFCellStyle style, float height) {
